@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#222}iframe{border:0;display:block;width:100%}pre{color:#0f0;background:#000;direction:ltr;padding:8px}</style></head>
+<body>
+<iframe id="f1" width="1440" height="2600" src="_mw-test.html"></iframe>
+<iframe id="f2" width="390" height="2600" src="_mw-test.html"></iframe>
+<pre id="out"></pre>
+<script>
+var done = 0, frames = [document.getElementById('f1'), document.getElementById('f2')];
+frames.forEach(function (f) {
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      var d = f.contentDocument;
+      var out = d.getElementById('out');
+      var head = d.querySelector('script[src*="script.js"]') ? '' : '';
+      document.getElementById('out').textContent += '=== width ' + f.getAttribute('width') + ' ===\n' + (out ? out.textContent : 'NO OUT') + '\n';
+      done++;
+    }, 3000);
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+# نشر موقع alassli.com على استضافة IONOS عبر SSH/SFTP
+#
+# الاستخدام:
+#   DEPLOY_HOST=ssh.alassli.com DEPLOY_USER=اسم_المستخدم DEPLOY_PATH=/public ./deploy.sh
+#
+# متغيرات إضافية اختيارية:
+#   DEPLOY_PORT=22          منفذ SSH (الافتراضي 22)
+#   DEPLOY_KEY=~/.ssh/id_ed25519   مفتاح SSH (إن لم تستخدم كلمة المرور)
+#   DEPLOY_DELETE=1         حذف الملفات القديمة غير الموجودة محليًا (تحذير: يؤثر على مجلد الهدف)
+#
+# سيطلب منك كلمة مرور SSH إذا لم تحدد DEPLOY_KEY.
+
+set -euo pipefail
+
+: "${DEPLOY_HOST:?حدّد DEPLOY_HOST (مضيف SFTP من IONOS)}"
+: "${DEPLOY_USER:?حدّد DEPLOY_USER (اسم مستخدم الاستضافة)}"
+
+DEPLOY_PORT="${DEPLOY_PORT:-22}"
+DEPLOY_PATH="${DEPLOY_PATH:-/}"
+DEPLOY_KEY="${DEPLOY_KEY:-}"
+
+FILES=(
+  index.html
+  store.html
+  styles.css
+  main.js
+  ecwid.js
+  favicon.svg
+  404.html
+  robots.txt
+  sitemap.xml
+  .htaccess
+)
+
+for f in "${FILES[@]}"; do
+  [[ -f "$f" ]] || { echo "الملف غير موجود: $f" >&2; exit 1; }
+done
+
+SSH_CMD="ssh -p ${DEPLOY_PORT} -o StrictHostKeyChecking=accept-new"
+if [[ -n "$DEPLOY_KEY" ]]; then
+  SSH_CMD+=" -i ${DEPLOY_KEY}"
+fi
+
+ARGS=(-az --human-readable --itemize-changes -e "$SSH_CMD")
+
+if [[ "${DEPLOY_DELETE:-0}" == "1" ]]; then
+  echo "تنبيه: سيتم حذف أي ملف في مجلد الهدف غير موجود ضمن ملفات الموقع."
+  ARGS+=(--delete)
+fi
+
+TARGET="${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH%/}/"
+
+echo "جارٍ النشر إلى ${TARGET} ..."
+rsync "${ARGS[@]}" -- "${FILES[@]}" "$TARGET"
+
+echo "تم النشر. افتح https://www.alassli.com للتحقق."

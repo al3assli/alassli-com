@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW test</title>
+<style>
+  body { margin: 0; background: #ffffff; color: #b91c1c; font-family: Georgia, serif; }
+  h1 { color: #b91c1c; font-size: 40px; }
+  p { color: #b91c1c; margin-bottom: 30px; font-family: Georgia, serif; line-height: 3; }
+  section { background: #fde68a; padding: 50px; }
+  .card { border: 4px solid #b91c1c; padding: 10px; }
+  a { color: #b91c1c; }
+  .builder-head { padding: 12px 20px; background: #fee2e2; }
+</style>
+</head>
+<body>
+<div class="builder-head"><h1 id="outside-h1">عنوان القالب</h1><div class="card">بطاقة القالب</div></div>
+<!-- العسلي: الصق هذا الملف كاملًا داخل وحدة HTML في MyWebsite Now -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@400..700&display=swap");
+#alassli-site{
+  color-scheme: light;
+
+  --bg: #f7f4ee;
+  --surface: #fffdf8;
+  --surface-2: #f1ece2;
+  --ink: #17160f;
+  --muted: #5f5c51;
+  --line: rgba(23, 22, 15, 0.12);
+  --line-strong: rgba(23, 22, 15, 0.22);
+  --accent: #0f766e;
+  --accent-strong: #0b5d57;
+  --accent-ink: #ffffff;
+  --accent-soft: #d8f0ea;
+  --amber: #b45309;
+  --header-bg: rgba(247, 244, 238, 0.82);
+
+  --shadow-sm: 0 1px 2px rgba(23, 22, 15, 0.06), 0 10px 28px -18px rgba(23, 22, 15, 0.4);
+  --shadow-lg: 0 30px 60px -30px rgba(23, 22, 15, 0.45);
+
+  --radius: 22px;
+  --radius-lg: 30px;
+  --container: 1120px;
+
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+#alassli-site[data-theme="dark"]{
+  color-scheme: dark;
+
+  --bg: #0b0c0e;
+  --surface: #131519;
+  --surface-2: #191c21;
+  --ink: #f3f1ea;
+  --muted: #a5a59d;
+  --line: rgba(243, 241, 234, 0.12);
+  --line-strong: rgba(243, 241, 234, 0.24);
+  --accent: #5eead4;
+  --accent-strong: #99f6e4;
+  --accent-ink: #04211d;
+  --accent-soft: rgba(94, 234, 212, 0.14);
+  --amber: #fbbf24;
+  --header-bg: rgba(11, 12, 14, 0.78);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -20px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
+}
+#alassli-site *,#alassli-site *::before,#alassli-site *::after{
+  box-sizing: border-box;
+}
+#alassli-site{
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+#alassli-site{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#alassli-site h1,#alassli-site h2,#alassli-site h3{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+#alassli-site p{
+  margin: 0;
+}
+#alassli-site ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#alassli-site a{
+  color: inherit;
+  text-decoration: none;
+}
+#alassli-site img,#alassli-site svg{
+  display: block;
+  max-width: 100%;
+}
+#alassli-site ::selection, #alassli-site::selection{
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#alassli-site :focus-visible, #alassli-site:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#alassli-site .container{
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+#alassli-site section[id]{
+  scroll-margin-block-start: 84px;
+}
+#alassli-site .section{
+  padding-block: clamp(64px, 9vw, 116px);
+}
+#alassli-site .section-alt{
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+#alassli-site .eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#alassli-site .eyebrow::before{
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#alassli-site .section-head{
+  max-width: 620px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+#alassli-site .section-head h2{
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+}
+#alassli-site .section-sub{
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+#alassli-site .hero h1{
+  font-size: clamp(2.15rem, 5.2vw, 3.9rem);
+  line-height: 1.32;
+}
+#alassli-site .mark{
+  color: var(--accent);
+  background-image: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 92%, transparent 92%);
+  padding-inline: 0.06em;
+}
+#alassli-site .skip-link{
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.9rem;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+#alassli-site .skip-link:focus-visible{
+  transform: translateY(0);
+}
+#alassli-site .site-header{
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  border-block-end: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#alassli-site .header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-block-size: 68px;
+}
+#alassli-site .brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+#alassli-site .brand-mark{
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, var(--accent), var(--accent-strong));
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+}
+#alassli-site .nav{
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2.4vw, 2rem);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+#alassli-site .nav a{
+  position: relative;
+  padding-block: 0.35rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+#alassli-site .nav a::after{
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+#alassli-site .nav a:hover{
+  color: var(--ink);
+}
+#alassli-site .nav a:hover::after{
+  transform: scaleX(1);
+}
+#alassli-site .header-actions{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+#alassli-site .icon-btn{
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+#alassli-site .icon-btn:hover{
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+#alassli-site .icon-btn:active{
+  transform: scale(0.96);
+}
+#alassli-site .icon-sun{
+  display: none;
+}
+#alassli-site[data-theme="dark"] .icon-sun{
+  display: block;
+}
+#alassli-site[data-theme="dark"] .icon-moon{
+  display: none;
+}
+#alassli-site .menu-toggle{
+  display: none;
+  grid-auto-flow: row;
+  align-content: center;
+  gap: 4px;
+  justify-items: center;
+}
+#alassli-site .menu-toggle span{
+  display: block;
+  inline-size: 18px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+#alassli-site .menu-toggle[aria-expanded="true"] span:nth-child(1){
+  transform: translateY(6px) rotate(45deg);
+}
+#alassli-site .menu-toggle[aria-expanded="true"] span:nth-child(2){
+  opacity: 0;
+}
+#alassli-site .menu-toggle[aria-expanded="true"] span:nth-child(3){
+  transform: translateY(-6px) rotate(-45deg);
+}
+#alassli-site .btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+}
+#alassli-site .btn-primary{
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 14px 26px -16px var(--accent);
+}
+#alassli-site .btn-primary:hover{
+  transform: translateY(-2px);
+  background: var(--accent-strong);
+  box-shadow: 0 20px 32px -18px var(--accent);
+}
+#alassli-site .btn-ghost{
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+#alassli-site .btn-ghost:hover{
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#alassli-site .hero{
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(52px, 8vw, 104px) clamp(56px, 8vw, 100px);
+}
+#alassli-site .hero-grid{
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+#alassli-site .hero-copy{
+  max-width: 34rem;
+}
+#alassli-site .hero h1{
+  margin-bottom: 1.15rem;
+}
+#alassli-site .lead{
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 0.4vw + 0.94rem, 1.12rem);
+  line-height: 1.95;
+}
+#alassli-site .cta-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.9rem;
+}
+#alassli-site .hero-meta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+#alassli-site .hero-meta li{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+#alassli-site .hero-meta li::before{
+  content: "";
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+#alassli-site .hero-art{
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+  min-block-size: 320px;
+}
+#alassli-site .orb{
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+#alassli-site .orb-a{
+  inline-size: 55%;
+  block-size: 55%;
+  inset-block-start: 4%;
+  inset-inline-end: 2%;
+  background: var(--accent);
+}
+#alassli-site .orb-b{
+  inline-size: 45%;
+  block-size: 45%;
+  inset-block-end: 2%;
+  inset-inline-start: 4%;
+  background: var(--amber);
+  opacity: 0.35;
+}
+#alassli-site .art-grid{
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background-image:
+    linear-gradient(to left, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+}
+#alassli-site .art-card{
+  position: absolute;
+  inset: 9% 11% 11% 9%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 100% at 25% 15%, var(--accent-soft), transparent 62%),
+    linear-gradient(155deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-lg);
+  transform: rotate(-2.5deg);
+}
+#alassli-site .art-card::after{
+  content: "";
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 14px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+#alassli-site .art-monogram{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(96px, 12vw, 150px);
+  line-height: 0.9;
+  background: linear-gradient(155deg, var(--accent), var(--amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#alassli-site .art-caption{
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+#alassli-site .pill{
+  position: absolute;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  animation: alassli-float 6s ease-in-out infinite alternate;
+}
+#alassli-site .pill-a{
+  inset-block-start: 5%;
+  inset-inline-start: 2%;
+}
+#alassli-site .pill-b{
+  inset-block-end: 6%;
+  inset-inline-end: 0;
+  animation-delay: -3s;
+}
+@keyframes alassli-float{
+  from { transform: translateY(0); }
+  to   { transform: translateY(-9px); }
+}
+#alassli-site .work-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+}
+#alassli-site .card{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease;
+}
+#alassli-site .card:hover{
+  transform: translateY(-5px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+#alassli-site .thumb{
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+#alassli-site .thumb::before{
+  content: "";
+  position: absolute;
+  inline-size: 62%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+}
+#alassli-site .thumb::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(100% 100% at 20% 0%, rgba(255, 255, 255, 0.22), transparent 55%);
+}
+#alassli-site .thumb-a{ background: linear-gradient(145deg, #0f766e, #064e3b); }
+#alassli-site .thumb-b{ background: linear-gradient(145deg, #b45309, #7c2d12); }
+#alassli-site .thumb-c{ background: linear-gradient(145deg, #4f46e5, #1e1b4b); }
+#alassli-site .thumb-num{
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+#alassli-site .card-body{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.3rem 1.35rem 1.5rem;
+}
+#alassli-site .tags{
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+#alassli-site .card-body h3{
+  font-size: 1.15rem;
+}
+#alassli-site .card-body p:not(.tags){
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+#alassli-site .card-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+#alassli-site .card-link .arrow{
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+#alassli-site .card:hover .card-link{
+  color: var(--accent);
+}
+#alassli-site .card:hover .card-link .arrow{
+  transform: translateX(-4px);
+}
+#alassli-site .about-grid{
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+#alassli-site .about-copy h2{
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  margin-bottom: 1.1rem;
+}
+#alassli-site .about-copy p{
+  color: var(--muted);
+  margin-bottom: 1rem;
+  max-width: 58ch;
+  line-height: 1.95;
+}
+#alassli-site .chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+}
+#alassli-site .chips li{
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+#alassli-site .stats{
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+#alassli-site .stat{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.3rem 1.5rem;
+  border-block-end: 1px solid var(--line);
+}
+#alassli-site .stat:last-child{
+  border-block-end: 0;
+}
+#alassli-site .stat-num{
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#alassli-site .stat-label{
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+#alassli-site .contact-panel{
+  position: relative;
+  padding: clamp(2.2rem, 5vw, 4rem) clamp(1.4rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 140% at 85% 0%, var(--accent-soft), transparent 58%),
+    var(--surface);
+  text-align: center;
+  overflow: hidden;
+}
+#alassli-site .contact-panel .eyebrow{
+  margin-bottom: 0.7rem;
+}
+#alassli-site .contact-panel h2{
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  margin-bottom: 0.7rem;
+}
+#alassli-site .contact-panel .section-sub{
+  max-width: 46ch;
+  margin-inline: auto;
+}
+#alassli-site .mail{
+  display: inline-block;
+  margin-top: 1.7rem;
+  padding-block-end: 0.35rem;
+  border-block-end: 2px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  font-weight: 600;
+  direction: ltr;
+  unicode-bidi: embed;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+#alassli-site .mail:hover{
+  color: var(--accent);
+}
+#alassli-site .socials{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+}
+#alassli-site .socials a{
+  display: inline-block;
+  padding: 0.42rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+#alassli-site .socials a:hover{
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+#alassli-site .site-footer{
+  padding-block: 1.6rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+#alassli-site .footer-inner{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+#alassli-site .to-top{
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+#alassli-site .to-top:hover{
+  color: var(--accent);
+}
+#alassli-site.js .reveal{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#alassli-site.js .reveal.in{
+  opacity: 1;
+  transform: none;
+}
+#alassli-site .work-grid .card:nth-child(2){ transition-delay: 0.08s; }
+#alassli-site .work-grid .card:nth-child(3){ transition-delay: 0.16s; }
+@media (max-width: 900px){#alassli-site .hero-grid{
+    grid-template-columns: 1fr;
+  }
+#alassli-site .hero-copy{
+    max-width: 38rem;
+  }
+#alassli-site .hero-art{
+    inline-size: min(100%, 430px);
+    margin-inline: auto;
+    aspect-ratio: 1 / 0.92;
+  }
+#alassli-site .about-grid{
+    grid-template-columns: 1fr;
+  }
+#alassli-site .stats{
+    max-width: 520px;
+  }}
+@media (max-width: 780px){#alassli-site .menu-toggle{
+    display: grid;
+  }
+#alassli-site .nav{
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.4rem clamp(20px, 4vw, 40px) 1rem;
+    background: var(--bg);
+    border-block-end: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    font-size: 1rem;
+  }
+#alassli-site .site-header.nav-open .nav{
+    display: flex;
+  }
+#alassli-site .nav a{
+    padding-block: 0.8rem;
+    border-block-end: 1px solid var(--line);
+    color: var(--ink);
+  }
+#alassli-site .nav a:last-child{
+    border-block-end: 0;
+  }
+#alassli-site .nav a::after{
+    display: none;
+  }}
+@media (max-width: 520px){#alassli-site .hero-art{
+    aspect-ratio: 1 / 1;
+  }
+#alassli-site .art-monogram{
+    font-size: 88px;
+  }
+#alassli-site .pill{
+    font-size: 0.72rem;
+    padding: 0.4rem 0.75rem;
+  }
+#alassli-site .cta-row .btn{
+    flex: 1 1 auto;
+  }
+#alassli-site .stat{
+    padding: 1.1rem 1.25rem;
+  }}
+@media (prefers-reduced-motion: reduce){#alassli-site{
+    scroll-behavior: auto;
+  }
+#alassli-site *,#alassli-site *::before,#alassli-site *::after{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+#alassli-site.js .reveal{
+    opacity: 1;
+    transform: none;
+  }}
+#alassli-site .store-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+#alassli-site .service-card{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 28px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#alassli-site .service-card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--line-strong);
+}
+#alassli-site .service-card-featured{
+  border-color: rgba(15, 118, 110, 0.35);
+  box-shadow: 0 1px 2px rgba(23, 22, 15, 0.06), 0 18px 40px -24px rgba(15, 118, 110, 0.45);
+}
+#alassli-site[data-theme="dark"] .service-card-featured{
+  border-color: rgba(94, 234, 212, 0.28);
+}
+#alassli-site .service-badge{
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 20px;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+#alassli-site .service-top{
+  padding-top: 0.2rem;
+}
+#alassli-site .service-card-featured .service-top{
+  padding-top: 1.2rem;
+}
+#alassli-site .service-label{
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+#alassli-site .service-card h3{
+  font-size: 1.35rem;
+  margin-bottom: 0.55rem;
+}
+#alassli-site .service-desc{
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+#alassli-site .service-features{
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+}
+#alassli-site .service-features li{
+  position: relative;
+  padding-inline-start: 1.35rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+#alassli-site .service-features li::before{
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.05em;
+  color: var(--accent);
+  font-weight: 700;
+}
+#alassli-site .service-bottom{
+  display: grid;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+#alassli-site .price{
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+  flex-wrap: wrap;
+}
+#alassli-site .price-label{
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-inline-end: 0.2rem;
+}
+#alassli-site .price-value{
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+#alassli-site .price-currency{
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+#alassli-site .btn-block{
+  width: 100%;
+}
+#alassli-site .store-note{
+  margin-top: 1.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+#alassli-site .inline-link{
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 118, 110, 0.35);
+  text-underline-offset: 3px;
+}
+#alassli-site .inline-link:hover{
+  text-decoration-color: currentColor;
+}
+@media (max-width: 980px){#alassli-site .store-grid{
+    grid-template-columns: 1fr;
+  }}
+#alassli-site .store-hero{
+  padding-block: clamp(48px, 7vw, 84px) clamp(18px, 3vw, 30px);
+}
+#alassli-site .store-hero h1{
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  max-width: 24ch;
+}
+#alassli-site .store-hero .lead{
+  margin-top: 0.9rem;
+  max-width: 52ch;
+}
+#alassli-site .store-section{
+  padding-block-start: 0;
+}
+#alassli-site .store-shell{
+  min-block-size: 360px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+#alassli-site .store-shell.is-loading{
+  position: relative;
+}
+#alassli-site .ecwid-embed{
+  min-block-size: 200px;
+}
+#alassli-site .store-placeholder{
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 4.5rem) 0.5rem;
+  text-align: center;
+}
+#alassli-site .store-placeholder[hidden]{
+  display: none;
+}
+#alassli-site .store-icon{
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  margin-bottom: 0.4rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+#alassli-site .store-placeholder h2{
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+}
+#alassli-site .store-placeholder p{
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+#alassli-site .store-placeholder .btn{
+  margin-top: 0.6rem;
+}
+#alassli-site .store-status{
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+#alassli-site .store-status:empty{
+  display: none;
+}
+
+/* عزل عن أنماط قالب MyWebsite Now */
+#alassli-site {
+  isolation: isolate;
+}
+
+#alassli-site :where(h1, h2, h3, h4, h5, h6, p, li, span, a, button, strong, em) {
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+#alassli-site :where(section) {
+  background: transparent;
+}
+
+#alassli-site section[id] {
+  scroll-margin-block-start: 24px;
+}
+
+#alassli-site .alassli-main {
+  display: block;
+}
+</style>
+<div id="alassli-site" data-theme="light" dir="rtl" lang="ar">
+<script>(function(){var el=document.getElementById("alassli-site");if(el){el.classList.add("js");}})();</script>
+<!-- ===== البطل ===== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">مرحبًا، أنا العسلي</p>
+          <h1>أصنع تجارب رقمية <span class="mark">واضحة</span> وهادئة.</h1>
+          <p class="lead">
+            مصمم واجهات ومطوّر واجهات أمامية. أساعد الأفراد والفرق الصغيرة على تحويل الأفكار
+            إلى مواقع وتطبيقات سريعة، جميلة، وسهلة الاستخدام.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#store">تصفّح الخدمات</a>
+            <a class="btn btn-ghost" href="#contact">لنبدأ حديثًا</a>
+          </div>
+
+          <ul class="hero-meta">
+            <li>متاح لمشاريع جديدة</li>
+            <li>ردّ خلال يوم عمل</li>
+          </ul>
+        </div>
+
+        <div class="hero-art reveal" aria-hidden="true">
+          <span class="orb orb-a"></span>
+          <span class="orb orb-b"></span>
+          <div class="art-grid"></div>
+          <div class="art-card">
+            <span class="art-monogram">ع</span>
+            <span class="art-caption">تصميم · تطوير</span>
+          </div>
+          <span class="pill pill-a">واجهات</span>
+          <span class="pill pill-b">تجربة مستخدم</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== الأعمال ===== -->
+    <section class="section" id="work">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">مختارات</p>
+          <h2>أعمال أفتخر بها</h2>
+          <p class="section-sub">ثلاثة مشاريع تشرح طريقتي في التفكير أكثر من أي كلام.</p>
+        </header>
+
+        <div class="work-grid">
+          <article class="card reveal">
+            <div class="thumb thumb-a">
+              <span class="thumb-num">٠١</span>
+            </div>
+            <div class="card-body">
+              <p class="tags">تصميم واجهات · تطوير</p>
+              <h3>منصة «رَفّ» للكتب</h3>
+              <p>متجر كتب رقمية بواجهة بسيطة تُبرز الغلاف أولًا، مع بحث فوري وسلة شراء لا تتطلب أكثر من خطوتين.</p>
+              <a class="card-link" href="#contact">عرض المشروع <span class="arrow" aria-hidden="true">←</span></a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb thumb-b">
+              <span class="thumb-num">٠٢</span>
+            </div>
+            <div class="card-body">
+              <p class="tags">تجربة مستخدم · نظم تصميم</p>
+              <h3>لوحة تحكم «نبض»</h3>
+              <p>نظام متابعة أداء للفرق الصغيرة، يحوّل الأرقام اليومية إلى صورة واضحة دون ازدحام بصري.</p>
+              <a class="card-link" href="#contact">عرض المشروع <span class="arrow" aria-hidden="true">←</span></a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="thumb thumb-c">
+              <span class="thumb-num">٠٣</span>
+            </div>
+            <div class="card-body">
+              <p class="tags">هوية بصرية · موقع تعريفي</p>
+              <h3>هوية «ميسان» الرقمية</h3>
+              <p>هوية متكاملة وموقع تعريفي خفيف لعلامة تقدّم خدمات استشارية، بلغة عربية حديثة ومحتوى منظم.</p>
+              <a class="card-link" href="#contact">عرض المشروع <span class="arrow" aria-hidden="true">←</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== المتجر / الخدمات ===== -->
+    <section class="section section-alt" id="store">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">الخدمات</p>
+          <h2>خدمات يمكنك طلبها الآن</h2>
+          <p class="section-sub">باقات واضحة تساعدك على البدء بسرعة. اختر الخدمة المناسبة وسأعود إليك بتفاصيل التنفيذ والموعد.</p>
+        </header>
+
+        <div class="store-grid">
+          <article class="service-card reveal">
+            <div class="service-top">
+              <p class="service-label">للبدايات</p>
+              <h3>صفحة هبوط</h3>
+              <p class="service-desc">صفحة واحدة تركّز على هدف واضح: تقديم عرضك، جمع طلبات، أو التعريف بخدمتك.</p>
+            </div>
+            <ul class="service-features">
+              <li>تصميم واجهة متجاوبة</li>
+              <li>تطوير سريع وخفيف</li>
+              <li>تحسين أساسي لمحركات البحث</li>
+              <li>تسليم خلال 5–7 أيام</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="price"><span class="price-label">تبدأ من</span> <span class="price-value" dir="ltr">1,500</span> <span class="price-currency">ر.س</span></p>
+              <a class="btn btn-primary btn-block service-order" href="mailto:contact@alassli.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7&body=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%0A%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%22%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%22.%0A%0A%D8%A7%D8%B3%D9%85%D9%8A%3A%20%0A%D9%88%D8%B5%D9%81%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%3A%20%0A" data-service="صفحة هبوط" data-ecwid-key="landing">اطلب الخدمة</a>
+            </div>
+          </article>
+
+          <article class="service-card service-card-featured reveal">
+            <div class="service-badge">الأكثر طلبًا</div>
+            <div class="service-top">
+              <p class="service-label">للأعمال</p>
+              <h3>موقع تعريفي متكامل</h3>
+              <p class="service-desc">موقع متعدد الأقسام يعرّف بنشاطك ويعرض خدماتك وأعمالك بشكل احترافي يبني الثقة.</p>
+            </div>
+            <ul class="service-features">
+              <li>حتى 5 صفحات/أقسام</li>
+              <li>تصميم وهوية بصرية خفيفة</li>
+              <li>أداء عالٍ وتجربة استخدام واضحة</li>
+              <li>تهيئة SEO وربط النطاق</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="price"><span class="price-label">تبدأ من</span> <span class="price-value" dir="ltr">4,000</span> <span class="price-currency">ر.س</span></p>
+              <a class="btn btn-primary btn-block service-order" href="mailto:contact@alassli.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A%20%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84&body=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%0A%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%22%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A%20%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%22.%0A%0A%D8%A7%D8%B3%D9%85%D9%8A%3A%20%0A%D9%88%D8%B5%D9%81%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%3A%20%0A" data-service="موقع تعريفي متكامل" data-ecwid-key="website">اطلب الخدمة</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-top">
+              <p class="service-label">مخصّصة</p>
+              <h3>تصميم واجهة UI/UX</h3>
+              <p class="service-desc">تصميم واجهات تطبيق أو موقع بتجربة استخدام واضحة، جاهزة للتسليم لفريق التطوير.</p>
+            </div>
+            <ul class="service-features">
+              <li>بحث سريع وتدفقات مستخدم</li>
+              <li>تصميم شاشات في Figma</li>
+              <li>مكوّنات ونظام تصميم مصغر</li>
+              <li>ملف تسليم منظم للمطورين</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="price"><span class="price-label">تبدأ من</span> <span class="price-value" dir="ltr">2,500</span> <span class="price-currency">ر.س</span></p>
+              <a class="btn btn-primary btn-block service-order" href="mailto:contact@alassli.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20UI%2FUX&body=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%0A%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%22%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20UI%2FUX%22.%0A%0A%D8%A7%D8%B3%D9%85%D9%8A%3A%20%0A%D9%88%D8%B5%D9%81%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%0A%D8%A7%D9%84%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%3A%20%0A" data-service="تصميم واجهة UI/UX" data-ecwid-key="uiux">اطلب الخدمة</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="store-note reveal">تحتاج شيئًا مختلفًا؟ <a class="inline-link" href="#contact">تواصل معي</a> لعرض مخصّص يناسب مشروعك.</p>
+      </div>
+    </section>
+
+    <!-- ===== عني ===== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">عنّي</p>
+          <h2>أُصمّم بالتفاصيل، وأبني بما يخدم السرعة.</h2>
+          <p>
+            بدأت رحلتي من شغف بالتفاصيل الصغيرة: المسافة بين سطرين، وضوح زر، وسرعة أول تحميل.
+            اليوم أعمل على مشاريع تتراوح بين المواقع التعريفية ولوحات التحكم، وأحرص على أن تكون
+            كل واجهة مفهومة من أول نظرة.
+          </p>
+          <p>
+            أؤمن أن التصميم الجيد لا يُلاحَظ، بل يُستخدَم بسلاسة. لذلك أعمل على الأداء
+            وإمكانية الوصول والوضوح قبل أي لمسة جمالية إضافية.
+          </p>
+
+          <ul class="chips" aria-label="الأدوات والمهارات">
+            <li>Figma</li>
+            <li dir="ltr">HTML &amp; CSS</li>
+            <li dir="ltr">JavaScript</li>
+            <li dir="ltr">React / Next.js</li>
+            <li>نظم التصميم</li>
+            <li>إمكانية الوصول</li>
+            <li>تحسين الأداء</li>
+          </ul>
+        </div>
+
+        <aside class="stats reveal" aria-label="أرقام سريعة">
+          <div class="stat">
+            <span class="stat-num" dir="ltr">5+</span>
+            <span class="stat-label">سنوات خبرة</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" dir="ltr">30+</span>
+            <span class="stat-label">مشروعًا منجزًا</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">12</span>
+            <span class="stat-label">عميلًا سعيدًا</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== تواصل ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <p class="eyebrow">تواصل</p>
+          <h2>لديك فكرة؟ لنتحدث.</h2>
+          <p class="section-sub">
+            أخبرني عن مشروعك وما تريد الوصول إليه، وسأعود إليك بخطوة أولى واضحة.
+          </p>
+
+          <a class="mail" href="mailto:contact@alassli.com">contact@alassli.com</a>
+
+          <ul class="socials" aria-label="روابط التواصل">
+            <li><a href="#" aria-label="لينكدإن">لينكدإن</a></li>
+            <li><a href="#" aria-label="إكس">إكس</a></li>
+            <li><a href="#" aria-label="جيت هاب">جيت هاب</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.getElementById("alassli-site");
+  if (!root) return;
+
+  var reveals = root.querySelectorAll(".reveal");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(reveals, function (el) {
+      el.classList.add("in");
+    });
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  Array.prototype.forEach.call(reveals, function (el) {
+    observer.observe(el);
+  });
+
+  window.setTimeout(function () {
+    Array.prototype.forEach.call(reveals, function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight + 120) {
+        el.classList.add("in");
+      }
+    });
+  }, 1200);
+})();
+</script>
+
+
+<pre id="out" style="direction:ltr;text-align:left;background:#111;color:#0f0;padding:10px"></pre>
+<script>
+setTimeout(function () {
+  var site = document.getElementById('alassli-site');
+  var out = document.getElementById('out');
+  var cs = getComputedStyle(site);
+  var h1 = site.querySelector('h1');
+  var lead = site.querySelector('.lead');
+  var reveals = site.querySelectorAll('.reveal');
+  var revealed = site.querySelectorAll('.reveal.in');
+  var dark = (function () {
+    site.setAttribute('data-theme', 'dark');
+    var bg = getComputedStyle(site).backgroundColor;
+    site.setAttribute('data-theme', 'light');
+    return bg;
+  })();
+  var lines = [
+    'innerW=' + innerWidth,
+    'scrollW=' + document.documentElement.scrollWidth,
+    'overflow=' + (document.documentElement.scrollWidth > innerWidth),
+    'embedSections=' + site.querySelectorAll('section').length,
+    'embedBg=' + cs.backgroundColor,
+    'embedH1Color=' + getComputedStyle(h1).color,
+    'embedH1Font=' + getComputedStyle(h1).fontFamily.slice(0, 22),
+    'embedLeadColor=' + getComputedStyle(lead).color,
+    'embedLeadLine=' + getComputedStyle(lead).lineHeight,
+    'outsideH1Color=' + getComputedStyle(document.getElementById('outside-h1')).color,
+    'outsideH1Font=' + getComputedStyle(document.getElementById('outside-h1')).fontFamily,
+    'outsideCardBorder=' + getComputedStyle(document.querySelector('.builder-head .card')).borderTopColor,
+    'heroBg=' + getComputedStyle(site.querySelector('.hero')).backgroundColor,
+    'altBg=' + getComputedStyle(site.querySelector('.section-alt')).backgroundColor,
+    'reveals=' + reveals.length + '/' + revealed.length,
+    'email=' + (site.querySelector('.mail') ? site.querySelector('.mail').textContent.trim() : 'missing'),
+    'darkBg=' + dark,
+    'contactAnchor=' + !!site.querySelector('#contact'),
+    'storeNote=' + site.querySelectorAll('.store-note').length,
+    'mainCount=' + document.querySelectorAll('main').length,
+    'embedWidth=' + Math.round(site.getBoundingClientRect().width),
+    'heroH1Top=' + Math.round(h1.getBoundingClientRect().top),
+    'heroH1Right=' + Math.round(h1.getBoundingClientRect().right)
+  ];
+  out.textContent = lines.join('\n');
+}, 2400);
+</script>
+</body>
+</html>

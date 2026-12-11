@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الصفحة غير موجودة — العسلي</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .not-found {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 1rem;
+      min-block-size: calc(100svh - 69px);
+      padding: 3rem 1.25rem;
+      text-align: center;
+    }
+    .not-found .code {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 18vw, 9rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .not-found h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+    .not-found p { color: var(--muted); max-width: 34ch; }
+    .not-found .btn { margin-top: 0.6rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="العسلي — الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ع</span>
+        <span class="brand-name">العسلي</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="not-found">
+    <p class="code" dir="ltr">404</p>
+    <h1>لم نجد هذه الصفحة</h1>
+    <p>ربما تغيّر الرابط أو حُذفت الصفحة. لا بأس، لنعد إلى البداية.</p>
+    <a class="btn btn-primary" href="/">العودة إلى الرئيسية</a>
+  </main>
+</body>
+</html>
