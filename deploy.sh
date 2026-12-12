@@ -1,7 +1,7 @@
 # نشر موقع alassli.com على استضافة IONOS عبر SSH/SFTP
 #
 # الاستخدام:
-#   DEPLOY_HOST=access-5022107321.webspace-host.com DEPLOY_USER=su21252 DEPLOY_PATH=/ ./deploy.sh
+#   DEPLOY_HOST=access-5022107321.webspace-host.com DEPLOY_USER=su242719 DEPLOY_PATH=/home/www/public ./deploy.sh
 #
 # متغيرات إضافية اختيارية:
 #   DEPLOY_PORT=22          منفذ SSH (الافتراضي 22)
@@ -13,10 +13,10 @@
 set -euo pipefail
 
 : "${DEPLOY_HOST:=access-5022107321.webspace-host.com}"
-: "${DEPLOY_USER:=su21252}"
+: "${DEPLOY_USER:=su242719}"
 
 DEPLOY_PORT="${DEPLOY_PORT:-22}"
-DEPLOY_PATH="${DEPLOY_PATH:-/public}"
+DEPLOY_PATH="${DEPLOY_PATH:-/home/www/public}"
 DEPLOY_KEY="${DEPLOY_KEY:-}"
 
 FILES=(

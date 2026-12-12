@@ -87,10 +87,10 @@ python3 -m http.server 8000
 
 ```bash
 chmod +x deploy.sh
-DEPLOY_HOST=المضيف DEPLOY_USER=اسم_المستخدم DEPLOY_PATH=/public ./deploy.sh
+DEPLOY_HOST=access-5022107321.webspace-host.com DEPLOY_USER=su242719 DEPLOY_PATH=/home/www/public ./deploy.sh
 ```
 
-- `DEPLOY_HOST` و`DEPLOY_PATH` تجدهما في لوحة IONOS ضمن بيانات FTP/SFTP.
+- `DEPLOY_HOST` تجده في لوحة IONOS ضمن بيانات FTP/SFTP، و`DEPLOY_PATH` هو المسار المطلق لمجلد الموقع (`/home/www/public`، ويقابله `/public` في لوحة IONOS).
 - سيطلب كلمة المرور، أو مرّر `DEPLOY_KEY=~/.ssh/المفتاح` لاستخدام مفتاح SSH.
 - أضف `DEPLOY_DELETE=1` لمزامنة كاملة (تحذير: يحذف الملفات غير الموجودة في المشروع من مجلد الهدف).
 
@@ -100,6 +100,9 @@ DEPLOY_HOST=المضيف DEPLOY_USER=اسم_المستخدم DEPLOY_PATH=/public
 - **IONOS Deploy Now** — لم يعد مستخدمًا لهذا الموقع؛ النشر الحالي مباشر إلى Web Hosting.
 
 بعد الرفع افتح <https://www.alassli.com> واختبر المظهر الداكن وقائمة الجوال والتيرمنال ونموذج التواصل وصفحة 404.
+
+- يفرض `.htaccess` HTTPS ويعيد توجيه `alassli.com` إلى `www.alassli.com`.
+- الشهادة الحالية `*.alassli.com` صالحة حتى يونيو 2027.
 
 > ملاحظة: إرسال البريد من `contact.php` يعتمد على `mail()` في الاستضافة. اختبر النموذج مرة واحدة بعد النشر، وتأكد من وصول الرسالة إلى صندوق `contact@alassli.com`.
 

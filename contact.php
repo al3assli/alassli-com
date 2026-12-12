@@ -85,7 +85,7 @@ $body = "الاسم: {$name}\n"
     . "تفاصيل المشروع:\n{$message}\n";
 
 $headers = [
-    'From: موقع العسلي <no-reply@alassli.com>',
+    'From: موقع العسلي <contact@alassli.com>',
     'Reply-To: ' . $email,
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
@@ -98,7 +98,7 @@ $sent = @mail(
     $encodedSubject,
     $body,
     implode("\r\n", $headers),
-    '-fno-reply@alassli.com'
+    '-fcontact@alassli.com'
 );
 
 if ($sent) {
