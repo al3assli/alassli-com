@@ -17,6 +17,7 @@
   --accent-ink: #ffffff;
   --accent-soft: #d8f0ea;
   --amber: #b45309;
+  --amber-soft: #fef3c7;
   --header-bg: rgba(247, 244, 238, 0.82);
 
   --shadow-sm: 0 1px 2px rgba(23, 22, 15, 0.06), 0 10px 28px -18px rgba(23, 22, 15, 0.4);
@@ -45,6 +46,7 @@
   --accent-ink: #04211d;
   --accent-soft: rgba(94, 234, 212, 0.14);
   --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
   --header-bg: rgba(11, 12, 14, 0.78);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -20px rgba(0, 0, 0, 0.9);
@@ -449,49 +451,24 @@ section[id] {
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
-/* ---------- لوحة البطل الفنية ---------- */
+/* ---------- لوحة البطل الفنية (خلفية تقنية تفاعلية) ---------- */
 
 .hero-art {
   position: relative;
   aspect-ratio: 1 / 1.02;
   min-block-size: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(46px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.orb-a {
-  inline-size: 55%;
-  block-size: 55%;
-  inset-block-start: 4%;
-  inset-inline-end: 2%;
-  background: var(--accent);
-}
-
-.orb-b {
-  inline-size: 45%;
-  block-size: 45%;
-  inset-block-end: 2%;
-  inset-inline-start: 4%;
-  background: var(--amber);
-  opacity: 0.35;
-}
-
-.art-grid {
+#tech-bg {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-lg);
-  background-image:
-    linear-gradient(to left, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
 }
 
 .art-card {
@@ -508,6 +485,7 @@ section[id] {
     linear-gradient(155deg, var(--surface), var(--surface-2));
   box-shadow: var(--shadow-lg);
   transform: rotate(-2.5deg);
+  z-index: 1;
 }
 
 .art-card::after {
@@ -550,6 +528,7 @@ section[id] {
   font-size: 0.8rem;
   font-weight: 500;
   animation: float 6s ease-in-out infinite alternate;
+  z-index: 1;
 }
 
 .pill-a {
@@ -566,6 +545,19 @@ section[id] {
 @keyframes float {
   from { transform: translateY(0); }
   to   { transform: translateY(-9px); }
+}
+
+/* Reduced motion: simplify canvas */
+@media (prefers-reduced-motion: reduce) {
+  #tech-bg {
+    display: none;
+  }
+  .hero-art {
+    background:
+      radial-gradient(ellipse at 30% 20%, var(--accent-soft), transparent 60%),
+      radial-gradient(ellipse at 70% 80%, var(--amber-soft, transparent), transparent 60%),
+      var(--surface);
+  }
 }
 
 /* ---------- الأعمال ---------- */

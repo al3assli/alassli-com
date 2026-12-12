@@ -1,22 +1,22 @@
 # نشر موقع alassli.com على استضافة IONOS عبر SSH/SFTP
 #
 # الاستخدام:
-#   DEPLOY_HOST=ssh.alassli.com DEPLOY_USER=اسم_المستخدم DEPLOY_PATH=/public ./deploy.sh
+#   DEPLOY_HOST=access-5022107321.webspace-host.com DEPLOY_USER=su708201h DEPLOY_PATH=/ ./deploy.sh
 #
 # متغيرات إضافية اختيارية:
 #   DEPLOY_PORT=22          منفذ SSH (الافتراضي 22)
-#   DEPLOY_KEY=~/.ssh/id_ed25519   مفتاح SSH (إن لم تستخدم كلمة المرور)
+#   DEPLOY_KEY=Asli750@@@   مفتاح SSH (إن لم تستخدم كلمة المرور)
 #   DEPLOY_DELETE=1         حذف الملفات القديمة غير الموجودة محليًا (تحذير: يؤثر على مجلد الهدف)
 #
 # سيطلب منك كلمة مرور SSH إذا لم تحدد DEPLOY_KEY.
 
 set -euo pipefail
 
-: "${DEPLOY_HOST:?حدّد DEPLOY_HOST (مضيف SFTP من IONOS)}"
-: "${DEPLOY_USER:?حدّد DEPLOY_USER (اسم مستخدم الاستضافة)}"
+: "${DEPLOY_HOST:=access-5022107321.webspace-host.com}"
+: "${DEPLOY_USER:=su708201}"
 
 DEPLOY_PORT="${DEPLOY_PORT:-22}"
-DEPLOY_PATH="${DEPLOY_PATH:-/}"
+DEPLOY_PATH="${DEPLOY_PATH:-/public}"
 DEPLOY_KEY="${DEPLOY_KEY:-}"
 
 FILES=(
