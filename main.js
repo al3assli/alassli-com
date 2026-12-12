@@ -115,6 +115,92 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* ---------- نموذج التواصل ---------- */
+
+  var contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    var formStatus = document.getElementById("formStatus");
+    var submitBtn = contactForm.querySelector('button[type="submit"]');
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (typeof contactForm.checkValidity === "function" && !contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      var payload = {};
+      new FormData(contactForm).forEach(function (value, key) {
+        payload[key] = value;
+      });
+
+      if (formStatus) {
+        formStatus.textContent = "جارٍ إرسال الرسالة…";
+        formStatus.className = "form-status";
+      }
+      if (submitBtn) submitBtn.disabled = true;
+
+      var endpoint = contactForm.action;
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (result) {
+          if (result && (result.success === true || result.success === "true")) {
+            contactForm.reset();
+            if (formStatus) {
+              formStatus.textContent = "تم إرسال رسالتك بنجاح. سأعود إليك خلال يوم عمل.";
+              formStatus.className = "form-status is-success";
+            }
+          } else {
+            var message = result && result.message ? result.message : "تعذر إرسال الرسالة.";
+            throw new Error(message);
+          }
+        })
+        .catch(function () {
+          if (formStatus) {
+            formStatus.innerHTML =
+              'تعذر إرسال النموذج الآن. يمكنك مراسلتي مباشرة على ' +
+              '<a href="mailto:contact@alassli.com">contact@alassli.com</a>.';
+            formStatus.className = "form-status is-error";
+          }
+        })
+        .then(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
+
+    // رسائل النموذج عند العودة من إرسال بدون JavaScript.
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var sent = params.get("sent");
+      var failed = params.get("error");
+
+      if (sent === "1" && formStatus) {
+        formStatus.textContent = "تم إرسال رسالتك بنجاح. سأعود إليك خلال يوم عمل.";
+        formStatus.className = "form-status is-success";
+      } else if (failed === "1" && formStatus) {
+        formStatus.innerHTML =
+          'تعذر إرسال النموذج الآن. يمكنك مراسلتي مباشرة على ' +
+          '<a href="mailto:contact@alassli.com">contact@alassli.com</a>.';
+        formStatus.className = "form-status is-error";
+      }
+
+      if ((sent || failed) && window.history && window.history.replaceState) {
+        window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+      }
+    } catch (e) {}
+  }
+
   /* ---------- خلفية تقنية تفاعلية (Canvas) ---------- */
 
   var canvas = document.getElementById("tech-bg");
@@ -336,6 +422,7 @@
   }
 
   function drawDots() {
+    var dx, dy, dist;
     ctx.fillStyle = colors.dot;
     for (var i = 0; i < dots.length; i++) {
       var d = dots[i];
@@ -396,6 +483,7 @@
   }
 
   function drawNodes() {
+    var dx, dy, dist;
     // Node connections
     ctx.lineWidth = 0.7;
     for (var i = 0; i < nodes.length; i++) {

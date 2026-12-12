@@ -25,6 +25,8 @@ FILES=(
   styles.css
   main.js
   ecwid.js
+  terminal.js
+  contact.php
   favicon.svg
   404.html
   robots.txt

@@ -29,6 +29,12 @@
 
   --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
   --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+
+  /* شبكة الخلفية التقنية */
+  --grid-line: rgba(15, 118, 110, 0.075);
+  --grid-line-strong: rgba(15, 118, 110, 0.13);
+  --glow-a: rgba(15, 118, 110, 0.09);
+  --glow-b: rgba(180, 83, 9, 0.06);
 }
 
 [data-theme="dark"] {
@@ -51,6 +57,11 @@
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -20px rgba(0, 0, 0, 0.9);
   --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
+
+  --grid-line: rgba(94, 234, 212, 0.06);
+  --grid-line-strong: rgba(94, 234, 212, 0.12);
+  --glow-a: rgba(94, 234, 212, 0.1);
+  --glow-b: rgba(251, 191, 36, 0.05);
 }
 
 /* ---------- أساسيات ---------- */
@@ -68,7 +79,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 620px at 88% -8%, var(--glow-a), transparent 70%),
+    radial-gradient(760px 520px at 4% 104%, var(--glow-b), transparent 72%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, 52px 52px, 52px 52px;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -134,7 +152,10 @@ section[id] {
 
 .section-alt {
   background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
   border-block: 1px solid var(--line);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
 .eyebrow {
@@ -398,6 +419,26 @@ section[id] {
   padding-block: clamp(52px, 8vw, 104px) clamp(56px, 8vw, 100px);
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(620px 420px at 82% 18%, var(--glow-a), transparent 70%),
+    linear-gradient(to right, var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+  pointer-events: none;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
@@ -459,7 +500,12 @@ section[id] {
   min-block-size: 320px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(90% 70% at 20% 10%, var(--accent-soft), transparent 65%),
+    linear-gradient(to right, var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
 }
 
 #tech-bg {
@@ -515,6 +561,19 @@ section[id] {
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 500;
+}
+
+.art-code {
+  margin-top: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.66rem;
+  direction: ltr;
+  unicode-bidi: embed;
 }
 
 .pill {
@@ -771,6 +830,126 @@ section[id] {
   margin-inline: auto;
 }
 
+.contact-form {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  text-align: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.field .optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.honey {
+  position: absolute !important;
+  inset-inline-start: -9999px !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.2rem;
+  margin-top: 0.3rem;
+}
+
+.form-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.form-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-status.is-success {
+  color: #15803d;
+}
+
+.form-status.is-error {
+  color: #dc2626;
+}
+
+.form-status a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-form .btn[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .mail {
   display: inline-block;
   margin-top: 1.7rem;
@@ -919,6 +1098,10 @@ section[id] {
 
   .nav a::after {
     display: none;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 }
 

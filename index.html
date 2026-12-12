@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v20261212-tech-bg-2 -->
+<!-- v20261212-tech-bg-5 -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
@@ -36,7 +36,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261212-4" />
 
   <script type="application/ld+json">
     {
@@ -114,6 +114,7 @@
           <div class="art-card">
             <span class="art-monogram">ع</span>
             <span class="art-caption">تصميم · تطوير</span>
+            <span class="art-code" aria-hidden="true">const build = () =&gt; "fast";</span>
           </div>
           <span class="pill pill-a">واجهات</span>
           <span class="pill pill-b">تجربة مستخدم</span>
@@ -293,7 +294,29 @@
           <h2>جرب الموقع من سطر الأوامر</h2>
           <p class="section-sub">تيرمنال تفاعلي يحاكي بيئة Unix — استكشف المشروع، اختبر النشر، وتعرف على الأدوات.</p>
         </header>
-        <div class="terminal-wrapper reveal" data-terminal></div>
+        <div class="terminal-wrapper reveal" data-terminal>
+          <div class="terminal" role="application" aria-label="تيرمنال تفاعلي">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot close"></span>
+                <span class="dot minimize"></span>
+                <span class="dot maximize"></span>
+              </div>
+              <div class="terminal-title">terminal — alassli.com</div>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-output">
+                <div class="terminal-line welcome">مرحباً بك في تيرمنال <strong>alassli.com</strong> — جارٍ تحميل التيرمنال التفاعلي…</div>
+                <div class="terminal-line info">إذا لم يظهر التيرمنال، حدّث الصفحة أو تأكد من تفعيل JavaScript.</div>
+              </div>
+              <div class="terminal-input-line">
+                <span class="prompt" aria-hidden="true">alassli@alassli.com:~$</span>
+                <input class="terminal-input" type="text" aria-label="أدخل أمر" disabled />
+                <span class="cursor" aria-hidden="true">█</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -307,7 +330,56 @@
             أخبرني عن مشروعك وما تريد الوصول إليه، وسأعود إليك بخطوة أولى واضحة.
           </p>
 
-          <a class="mail" href="mailto:contact@alassli.com">contact@alassli.com</a>
+          <form class="contact-form" id="contactForm" action="contact.php" method="POST">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cf-name">الاسم</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="اسمك الكامل" required />
+              </div>
+              <div class="field">
+                <label for="cf-email">البريد الإلكتروني</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="cf-topic">نوع المشروع</label>
+                <select id="cf-topic" name="topic" required>
+                  <option value="" selected disabled>اختر نوع المشروع</option>
+                  <option>موقع تعريفي</option>
+                  <option>متجر إلكتروني</option>
+                  <option>صفحة هبوط</option>
+                  <option>تصميم واجهات / UI</option>
+                  <option>استشارة تقنية</option>
+                  <option>أخرى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cf-budget">الميزانية التقريبية <span class="optional">(اختياري)</span></label>
+                <select id="cf-budget" name="budget">
+                  <option value="" selected>غير محددة</option>
+                  <option>أقل من 1,000 ريال</option>
+                  <option>1,000 – 3,000 ريال</option>
+                  <option>3,000 – 8,000 ريال</option>
+                  <option>أكثر من 8,000 ريال</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">تفاصيل المشروع</label>
+              <textarea id="cf-message" name="message" rows="5" placeholder="أخبرني عن فكرتك، جمهورك، والموعد الذي تحتاجه..." required></textarea>
+            </div>
+
+            <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">إرسال الرسالة</button>
+              <p class="form-note">أو راسلني مباشرة على <a href="mailto:contact@alassli.com">contact@alassli.com</a></p>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
 
           <ul class="socials" aria-label="روابط التواصل">
             <li><a href="#" aria-label="لينكدإن">لينكدإن</a></li>
@@ -326,8 +398,8 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
-  <script src="ecwid.js"></script>
-  <script src="terminal.js"></script>
+  <script src="main.js?v=20261212-4"></script>
+  <script src="ecwid.js?v=20261212-4"></script>
+  <script src="terminal.js?v=20261212-4"></script>
 </body>
 </html>
