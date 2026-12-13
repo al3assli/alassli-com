@@ -201,6 +201,48 @@
     } catch (e) {}
   }
 
+  /* ---------- بوابة دخول المطورين ---------- */
+
+  var devForm = document.getElementById("devLoginForm");
+  if (devForm) {
+    var devStatus = document.getElementById("devLoginStatus");
+
+    devForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (typeof devForm.checkValidity === "function" && !devForm.checkValidity()) {
+        devForm.reportValidity();
+        return;
+      }
+
+      if (devStatus) {
+        devStatus.textContent = "جارٍ فتح لوحة المطور…";
+        devStatus.className = "dev-login-status";
+      }
+
+      fetch("/store")
+        .then(function (response) {
+          return response.ok ? response.text() : "";
+        })
+        .then(function (html) {
+          if (html && html.indexOf("app-shell") !== -1) {
+            window.location.assign("/store");
+            return;
+          }
+          if (devStatus) {
+            devStatus.textContent = "اللوحة غير متاحة حاليًا على هذه الاستضافة.";
+            devStatus.className = "dev-login-status is-error";
+          }
+        })
+        .catch(function () {
+          if (devStatus) {
+            devStatus.textContent = "تعذر الوصول إلى اللوحة حاليًا.";
+            devStatus.className = "dev-login-status is-error";
+          }
+        });
+    });
+  }
+
   /* ---------- خلفية تقنية تفاعلية (Canvas) ---------- */
 
   var canvas = document.getElementById("tech-bg");

@@ -17,6 +17,9 @@ set -euo pipefail
 
 DEPLOY_PORT="${DEPLOY_PORT:-22}"
 DEPLOY_PATH="${DEPLOY_PATH:-/home/www/public}"
+if [[ -z "${DEPLOY_KEY:-}" && -f "${HOME}/.ssh/ionos_alassli_deploy" ]]; then
+  DEPLOY_KEY="${HOME}/.ssh/ionos_alassli_deploy"
+fi
 DEPLOY_KEY="${DEPLOY_KEY:-}"
 
 FILES=(
