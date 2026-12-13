@@ -1,0 +1,15 @@
+{
+  "name": "alassli-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Platform core for the alassli hybrid marketplace, with an RTL operations dashboard and a public storefront.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/domain/money.js && node --check src/domain/state-machines.js && node --check src/adapters/supabase-rest.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

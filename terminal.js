@@ -5,6 +5,9 @@
 (function () {
   "use strict";
 
+  // أي أمر يُكتب في التيرمنال يفتح واجهة المتجر العام
+  const STORE_URL = "/shop";
+
   // ── بيانات الأوامر والأدوات ─────────────────────────────────────────────
   const COMMANDS = {
     help: {
@@ -237,7 +240,7 @@
               <span class="cursor" aria-hidden="true">█</span>
             </div>
           </div>
-          <div class="terminal-hint">اكتب <kbd>help</kbd> للأوامر • <kbd>Tab</kbd> للإكمال • <kbd>↑/↓</kbd> للتاريخ</div>
+          <div class="terminal-hint">اكتب أي أمر ثم اضغط <kbd>Enter</kbd> للانتقال إلى المتجر</div>
         </div>
       `;
 
@@ -256,10 +259,15 @@
     onKeyDown(e) {
       if (e.key === "Enter") {
         e.preventDefault();
-        this.execute(this.inputEl.value.trim());
+        const input = this.inputEl.value.trim();
         this.inputEl.value = "";
         this.currentInput = "";
         this.historyIndex = -1;
+        if (!input) return this.printPrompt();
+        this.history.unshift(input);
+        this.print(`<span class="prompt">alassli@alassli.com:~$</span> ${this.escapeHtml(input)}`, "command");
+        this.print("جارٍ فتح واجهة المتجر...", "info");
+        setTimeout(() => this.goToStore(), 400);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         this.navigateHistory(-1);
@@ -326,6 +334,17 @@
       this.printPrompt();
     }
 
+    async goToStore() {
+      let target = STORE_URL;
+      try {
+        const response = await fetch(STORE_URL, { method: "HEAD" });
+        if (!response.ok) target = "store.html";
+      } catch {
+        target = "store.html";
+      }
+      window.location.assign(target);
+    }
+
     printPrompt() {
       this.scrollToBottom();
       this.inputEl.focus();
@@ -350,7 +369,7 @@
         ` ╚═╝  ╚═╝ ╚═════╝    ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚═╝     `,
         `</span>`,
         `مرحباً بك في تيرمنال <strong>alassli.com</strong> — موقع العسلي التفاعلي.`,
-        `اكتب <kbd>help</kbd> لعرض الأوامر المتاحة، أو <kbd>tools</kbd> لشرح الأدوات.`,
+        `اكتب أي أمر ثم اضغط <kbd>Enter</kbd> لأخذك إلى واجهة المتجر.`,
         ``,
       ];
       this.print(lines.join("\n"), "welcome");
