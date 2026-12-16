@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="متجر alassli — تصفح المنتجات والخدمات والمشاريع المتاحة من قاعدة البيانات المعتمدة." />
+  <meta name="theme-color" content="#6c5ce7" />
+  <title>alassli — منتجات رقمية وخدمات تقنية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shop/styles.css?v=1" />
+</head>
+<body>
+  <!-- مكتبة الأيقونات -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4"/><path d="M4 13v5a2 2 0 0 0 2 2h2v-6H4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="alassli — الرئيسية">
+        <span class="brand-mark">a</span>
+        <span class="brand-text">alassli<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#top" class="active">الرئيسية</a>
+        <a href="#catalog">الكتالوج</a>
+        <a href="#why">لماذا alassli</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="تبديل المظهر" aria-pressed="false">
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+        </button>
+        <button class="cart-btn" id="cartToggle" aria-label="فتح سلة الشراء">
+          <svg><use href="#i-bag"/></svg>
+          <span>السلة</span>
+          <b id="cartCount">0</b>
+        </button>
+        <button class="menu-btn" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- البطل -->
+    <section class="hero">
+      <div class="hero-glow glow-a"></div>
+      <div class="hero-glow glow-b"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-pill"><span class="pulse"></span> منصة alassli — سوق رقمي متكامل</span>
+          <h1>أفكارك تبدأ من هنا،<br /><span class="gradient-text">ونحن نُبنيها لك.</span></h1>
+          <p>تصفّح المنتجات والخدمات والمشاريع المتاحة حاليًا. كل ما يظهر هنا يأتي من قاعدة البيانات المعتمدة للمنصة.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">تصفح الكتالوج <svg><use href="#i-arrow-left"/></svg></a>
+            <a class="btn btn-glass" href="#why">اكتشف المزايا</a>
+          </div>
+          <div class="hero-trust">
+            <span><svg><use href="#i-search"/></svg> بحث وتصفية</span>
+            <span><svg><use href="#i-eye"/></svg> تفاصيل واضحة</span>
+            <span><svg><use href="#i-headset"/></svg> تواصل مباشر</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="float-card card-main">
+            <div class="fc-head"><span class="fc-dot"></span><span class="fc-dot"></span><span class="fc-dot"></span></div>
+            <div class="fc-body">
+              <p class="fc-empty">ستظهر المنتجات هنا فور نشرها في الكتالوج.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الكتالوج -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">الكتالوج</span>
+            <h2>اختر ما يناسب مشروعك</h2>
+            <p>المنتجات والخدمات المتاحة حاليًا من قاعدة البيانات المعتمدة.</p>
+          </div>
+          <div class="catalog-tools">
+            <div class="search-box"><svg><use href="#i-search"/></svg><input id="catalogSearch" type="search" placeholder="ابحث عن منتج أو خدمة..." aria-label="البحث في الكتالوج" /></div>
+            <select id="sortSelect" aria-label="ترتيب النتائج">
+              <option value="featured">الأكثر تميزًا</option>
+              <option value="price-asc">السعر: الأقل أولًا</option>
+              <option value="price-desc">السعر: الأعلى أولًا</option>
+              <option value="rating">الأعلى تقييمًا</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="تصفية حسب النوع">
+          <button class="type-filter active" data-type="all">الكل</button>
+          <button class="type-filter" data-type="digital">منتجات رقمية</button>
+          <button class="type-filter" data-type="service">خدمات تقنية</button>
+          <button class="type-filter" data-type="project">مشاريع مخصصة</button>
+        </div>
+        <div class="category-chips" id="categoryChips" role="group" aria-label="تصفية حسب الفئة"></div>
+
+        <div class="catalog-layout">
+          <aside class="filter-sidebar" aria-label="تفاصيل التصفية">
+            <h3>تصفية النتائج</h3>
+            <div class="filter-block">
+              <label for="priceRange">السعر الأقصى: <b id="priceLabel">5,000 ر.س</b></label>
+              <input id="priceRange" type="range" min="100" max="5000" step="50" value="5000" />
+            </div>
+            <div class="filter-block">
+              <span class="filter-block-title">التقييم</span>
+              <label class="check-line"><input type="checkbox" id="ratingFilter" /> <span>4.5 نجوم فأكثر</span></label>
+            </div>
+            <button class="reset-btn" id="resetFilters">إعادة ضبط الفلاتر</button>
+            <div class="sidebar-note"><svg><use href="#i-shield"/></svg><p>جميع المنتجات تخضع لمراجعة المنصة قبل النشر.</p></div>
+          </aside>
+
+          <div>
+            <p class="result-count" id="resultCount">جارٍ تحميل الكتالوج...</p>
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+            <div class="empty-state" id="emptyState" hidden>
+              <span>⌕</span>
+              <h3>لا توجد نتائج مطابقة</h3>
+              <p>جرّب تغيير كلمات البحث أو إعادة ضبط الفلاتر.</p>
+              <button class="btn btn-primary" id="emptyReset">إعادة ضبط الفلاتر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لماذا alassli -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <div class="section-head centered">
+          <div>
+            <span class="eyebrow">لماذا alassli</span>
+            <h2>تجربة شراء واضحة من أول نقرة</h2>
+            <p>صممنا المنصة لتكون بسيطة، سريعة، وخالية من التعقيد.</p>
+          </div>
+        </div>
+        <div class="why-grid">
+          <article class="why-card"><span class="why-icon mint"><svg><use href="#i-search"/></svg></span><h3>كتالوج منظم</h3><p>بحث وتصفية واضحان يساعدانك في الوصول إلى ما تبحث عنه بسرعة.</p></article>
+          <article class="why-card"><span class="why-icon violet"><svg><use href="#i-shield"/></svg></span><h3>بيانات معتمدة</h3><p>لا يعرض المتجر إلا العناصر المنشورة والمعتمدة في قاعدة البيانات.</p></article>
+          <article class="why-card"><span class="why-icon blue"><svg><use href="#i-headset"/></svg></span><h3>تواصل مباشر</h3><p>يمكنك مراسلتنا عبر البريد لطلباتك واستفساراتك.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- دعوة للتواصل -->
+    <section class="cta-section" id="contact">
+      <div class="container cta-panel">
+        <div>
+          <span class="eyebrow">تواصل معنا</span>
+          <h2>لم تجد ما تبحث عنه؟</h2>
+          <p>أخبرنا بفكرتك وسنعود إليك بما يناسبك وخطوة أولى واضحة.</p>
+        </div>
+        <a class="btn btn-light" href="mailto:contact@alassli.com">راسلنا الآن <svg><use href="#i-arrow-left"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-mark">a</span><span>alassli<span class="brand-dot">.</span></span></div>
+      <p>© 2026 alassli — جميع الحقوق محفوظة.</p>
+      <a href="/store" target="_blank" rel="noopener">لوحة المتجر <svg><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+      <div class="modal-art" id="modalArt"><span>◫</span></div>
+      <div class="modal-content">
+        <span class="modal-badge" id="modalBadge">منتج رقمي</span>
+        <h2 id="modalTitle">—</h2>
+        <p class="modal-summary" id="modalSummary"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-meta">
+          <span><svg><use href="#i-star"/></svg> <b id="modalRating">4.8</b> تقييم</span>
+          <span id="modalCategory">—</span>
+        </div>
+        <div class="modal-bottom">
+          <strong id="modalPrice">—</strong>
+          <button class="btn btn-primary" id="modalAdd"><svg><use href="#i-bag"/></svg> أضف إلى السلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- درج السلة -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة الشراء" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">طلبك</span><h2>سلة الشراء</h2></div><button class="icon-btn" id="drawerClose" aria-label="إغلاق السلة"><svg><use href="#i-close"/></svg></button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="cart-total"><span>المجموع</span><strong id="cartTotal">0 ر.س</strong></div>
+      <p class="cart-note">سيتم تفعيل الدفع بعد ربط مزود الدفع بالمنصة.</p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">إتمام الطلب <svg><use href="#i-arrow-left"/></svg></button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript-note">يحتاج الكتالوج إلى JavaScript لعرض المنتجات وإتمام الطلب.</p></noscript>
+  <script src="/shop/app.js?v=1"></script>
+</body>
+</html>
