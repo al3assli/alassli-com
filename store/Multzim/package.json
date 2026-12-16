@@ -17,6 +17,6 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
-    "node-cron": "^3.0.3"
+    "node-cron": "^4.6.0"
   }
 }
