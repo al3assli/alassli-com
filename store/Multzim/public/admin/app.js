@@ -133,7 +133,7 @@
         case "plans": await loadPlans(); break;
       }
     } catch (err) {
-      console.error(`Failed to load ${section}:`, err);
+      console.error("Failed to load section:", section, err);
       showToast(`فشل تحميل البيانات: ${err.message}`);
     }
   }
