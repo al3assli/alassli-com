@@ -15,11 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # apps/web has no lockfile yet, so setup-node's npm cache would fail with
+      # "Some specified paths were not resolved". Re-enable cache once a
+      # apps/web/package-lock.json is committed.
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
 
       - name: Install
         run: npm ci
@@ -40,3 +41,27 @@ jobs:
 
       - name: Build
         run: npm run build --if-present
+
+  platform:
+    name: platform (test + syntax check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: store/Multzim
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: store/Multzim/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Syntax check
+        run: npm run check
