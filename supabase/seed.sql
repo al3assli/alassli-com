@@ -1,0 +1,2 @@
+-- Seed data for local/staging only. Do NOT run against production.
+-- Add deterministic test users/orgs/catalog rows here as the schema evolves.

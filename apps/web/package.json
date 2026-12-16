@@ -1,0 +1,14 @@
+{
+  "name": "@alassli/web",
+  "private": true,
+  "version": "0.0.0",
+  "description": "alassli platform web app (scaffold) — initialize framework before use",
+  "scripts": {
+    "dev": "echo \"TODO: initialize web framework (e.g. Next.js) in apps/web\"",
+    "build": "echo \"No web build configured yet (scaffold)\"",
+    "start": "echo \"TODO: initialize web framework (e.g. Next.js) in apps/web\"",
+    "lint": "echo \"No lint configured yet\"",
+    "typecheck": "echo \"No typecheck configured yet\"",
+    "test": "echo \"No tests configured yet\""
+  }
+}

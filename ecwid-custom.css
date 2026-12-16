@@ -1,0 +1,137 @@
+/* ==========================================================================
+   alassli — هوية متجر Ecwid
+   ضع رابط هذا الملف في حقل Custom CSS URL داخل إعدادات Ecwid:
+   https://www.alassli.com/ecwid-custom.css
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@400..700&display=swap");
+
+.ecwid,
+.ec-storefront-v3 {
+  --ec-font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+
+  --ec-color-text: #17160f;
+  --ec-color-text-light: #5f5c51;
+  --ec-color-text-light-hover: #17160f;
+  --ec-color-background: #fffdf8;
+  --ec-color-background-raw: #fffdf8;
+  --ec-color-back: #f1ece2;
+  --ec-color-back-light: #f7f4ee;
+  --ec-color-border: rgba(23, 22, 15, 0.12);
+  --ec-color-input-border: rgba(23, 22, 15, 0.2);
+  --ec-color-link: #0f766e;
+  --ec-color-link-hover: #0b5d57;
+  --ec-color-link-active: #0b5d57;
+  --ec-color-button: #0f766e;
+  --ec-color-price: #17160f;
+  --ec-color-blue-light: #f1ece2;
+  --ec-color-blue-lighter: #f7f4ee;
+  --ec-color-overlay: #17160f;
+  --ec-color-overlay-inverted: #fffdf8;
+
+  --ec-btn-primary-background: #0f766e;
+  --ec-btn-primary-background-hover: #0b5d57;
+  --ec-btn-primary-color: #ffffff;
+  --ec-btn-secondary-background: #f1ece2;
+  --ec-btn-secondary-background-hover: #e7e0d3;
+  --ec-btn-secondary-color: #17160f;
+  --ec-btn-secondary-border: transparent;
+  --ec-btn-secondary-border-hover: transparent;
+  --ec-btn-navigation-arrow: #0f766e;
+  --ec-btn-navigation-arrow-hover: #0b5d57;
+
+  --ec-form-control-color: #17160f;
+  --ec-form-control-background: #fffdf8;
+  --ec-form-control-background-hover: #fffdf8;
+  --ec-form-control-background-focus: #fffdf8;
+  --ec-form-control-border: rgba(23, 22, 15, 0.2);
+  --ec-form-control-border-hover: rgba(23, 22, 15, 0.34);
+  --ec-form-control-border-focus: #0f766e;
+  --ec-form-control-placeholder: #8a8578;
+  --ec-form-control-disabled-background: rgba(23, 22, 15, 0.05);
+  --ec-form-control-error-color: #b91c1c;
+  --ec-form-control-error-placeholder: #b91c1c;
+  --ec-form-control-error-background: #fef2f2;
+  --ec-form-control-error-border: #dc2626;
+  --ec-form-control-success-color: #15803d;
+  --ec-form-control-success-placeholder: #15803d;
+  --ec-form-control-success-background: #f0fdf4;
+  --ec-form-control-success-border: #16a34a;
+
+  --ec-old-btn-primary-background: #0f766e;
+  --ec-old-btn-primary-background-hover: #0b5d57;
+  --ec-old-btn-primary-background-active: #0b5d57;
+  --ec-old-btn-primary-color: #ffffff;
+  --ec-old-btn-secondary-background: #f1ece2;
+  --ec-old-btn-secondary-color: #17160f;
+  --ec-old-btn-secondary-border: rgba(23, 22, 15, 0.16);
+
+  --ec-pd-text-color: #17160f;
+  --ec-pd-title-color: #17160f;
+  --ec-pd-title-bg: #fffdf8;
+  --ec-pd-picker-bg: #fffdf8;
+  --ec-pd-picker-border: rgba(23, 22, 15, 0.18);
+  --ec-pd-day-color: #17160f;
+  --ec-pd-day-bg: #fffdf8;
+  --ec-pd-day-hover-color: #17160f;
+  --ec-pd-day-hover-bg: #f1ece2;
+  --ec-pd-day-today-color: #0f766e;
+  --ec-pd-day-selected-color: #ffffff;
+  --ec-pd-day-selected-bg: #0f766e;
+  --ec-pd-day-disabled-color: #a5a094;
+  --ec-pd-week-color: #5f5c51;
+
+  --ec-bubble-bg-color: #17160f;
+  --ec-bubble-text-color: #ffffff;
+}
+
+.ec-storefront-v3 {
+  color: var(--ec-color-text);
+  font-family: var(--ec-font-family);
+}
+
+.ec-storefront-v3 h1,
+.ec-storefront-v3 .ec-header-h1,
+.ec-storefront-v3 .ec-header-h2,
+.ec-storefront-v3 .ec-page-title {
+  font-family: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* بطاقات المنتجات */
+.ec-storefront-v3 .grid-product__image-wrap,
+.ec-storefront-v3 .grid-product__bg {
+  border-radius: 16px;
+}
+
+.ec-storefront-v3 .grid-product--has-shadow .grid-product__bg {
+  box-shadow: 0 1px 2px rgba(23, 22, 15, 0.06), 0 12px 28px -18px rgba(23, 22, 15, 0.4);
+}
+
+.ec-storefront-v3 .grid-product__title {
+  font-weight: 600;
+}
+
+.ec-storefront-v3 .grid-product__price-amount {
+  font-weight: 600;
+}
+
+/* الحقول والأزرار */
+.ec-storefront-v3 .form-control,
+.ec-storefront-v3 button,
+.ec-storefront-v3 .ec-cart__button,
+.ec-storefront-v3 .ecwid-btn {
+  border-radius: 12px;
+}
+
+/* تذييل المتجر */
+.ec-storefront-v3 .ec-footer {
+  border-top: 1px solid var(--ec-color-border);
+  margin-top: 24px;
+}
+
+/* إبراز التركيز بلون الهوية */
+.ec-storefront-v3 :focus-visible {
+  outline: 2px solid var(--ec-color-link);
+  outline-offset: 2px;
+}

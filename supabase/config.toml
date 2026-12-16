@@ -1,0 +1,4 @@
+# Supabase config
+# This repo currently uses `supabase/config.jsonc` (the active CLI config).
+# Keep this file as a placeholder to match the target structure; do not duplicate settings.
+# See: supabase/config.jsonc

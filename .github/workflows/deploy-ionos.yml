@@ -1,0 +1,39 @@
+name: Deploy to IONOS (manual / confirm method)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type DEPLOY to confirm production deploy from main"
+        required: true
+        default: "NO"
+
+# IMPORTANT:
+# - Do NOT invent .deploy-now/config.yaml schema. Confirm the actual IONOS product/workflow first.
+# - This workflow is a guarded placeholder. Wire the real deploy step (Deploy Now action, rsync/SSH,
+#   or static export) only after verifying the IONOS setup and required secrets.
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Confirm target
+        run: |
+          echo "Repo: $GITHUB_REPOSITORY"
+          echo "Ref:  $GITHUB_REF"
+          echo "SHA:  $GITHUB_SHA"
+          echo "This is a placeholder. Configure the verified IONOS deploy step before use."
+
+      # - name: Deploy (configure after IONOS method is confirmed)
+      #   env:
+      #     DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      #     DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      #     DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      #     DEPLOY_KEY:  ${{ secrets.DEPLOY_KEY }}
+      #   run: bash scripts/deploy-ionos.sh
