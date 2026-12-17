@@ -1,0 +1,341 @@
+/* alassli — واجهة تسجيل الحسابات */
+:root {
+  --primary: #6c5ce7;
+  --primary-dark: #5649c6;
+  --success: #00b894;
+  --danger: #e17055;
+  --warning: #fdcb6e;
+  --dark: #2d3436;
+  --gray: #636e72;
+  --light: #f5f6fa;
+  --border: #dfe6e9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Readex Pro', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  direction: rtl;
+  text-align: right;
+}
+
+.register-container {
+  max-width: 520px;
+  margin: 40px auto;
+}
+
+.register-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.register-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logo div {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.register-header h1 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.form-step {
+  padding: 24px;
+  display: none;
+}
+
+.form-step.active { display: block; }
+.form-step.hidden { display: none !important; }
+
+.form-step h2 {
+  color: var(--dark);
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.form-step p {
+  color: var(--gray);
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+/* بطاقات النوع */
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.role-card {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+}
+
+.role-card:hover { border-color: var(--primary); }
+
+.role-card input { display: none; }
+
+.role-card.selected,
+.role-card input:checked + * {
+  border-color: var(--primary);
+  background: #f0ebff;
+}
+
+.role-icon { font-size: 1.5rem; }
+
+.role-title { font-weight: 700; color: var(--dark); }
+
+.role-desc { font-size: 0.85rem; color: var(--gray); margin-top: 2px; }
+
+.role-price {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* نموذج الإدخال */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--dark);
+  font-size: 0.95rem;
+}
+
+.required { color: var(--danger); }
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* رفع الملفات */
+.document-upload {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.doc-item {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fafafa;
+}
+
+.doc-item input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.doc-hint {
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin-top: 6px;
+}
+
+/* الباقات */
+.package-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.package-card {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.package-card:hover { border-color: var(--primary); }
+
+.package-card.selected { border-color: var(--primary); background: #f0ebff; }
+
+.package-name { font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+
+.package-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.package-desc { font-size: 0.85rem; color: var(--gray); margin-bottom: 12px; }
+
+.package-features {
+  list-style: none;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.package-features li {
+  margin-bottom: 4px;
+  padding-right: 20px;
+  position: relative;
+}
+
+.package-features li::before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* مراجعة الطلب */
+.review-summary {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.review-label { color: var(--gray); }
+.review-value { font-weight: 600; color: var(--dark); }
+
+/* الشروط */
+.terms {
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.terms a { color: var(--primary); text-decoration: none; }
+
+/* الأزرار */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:disabled {
+  background: #b2bec3;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-outline:hover { background: #f0ebff; }
+
+/* نجاح */
+.success-icon {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#step6 h2 { text-align: center; }
+#step6 p { text-align: center; margin-bottom: 16px; }
+
+/* إشعارات */
+#toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: none;
+  z-index: 1000;
+}
+
+#toast.show { display: block; }
+
+@media (max-width: 480px) {
+  .register-container { margin: 16px auto; padding: 0 12px; }
+  .form-step { padding: 20px 16px; }
+}

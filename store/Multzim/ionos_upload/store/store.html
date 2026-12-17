@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="لوحة تحكم متجر alassli — نظرة واحدة على أداء متجرك ومنصتك." />
+  <meta name="theme-color" content="#0a0f1d" />
+  <title>alassli — لوحة المتجر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- مكتبة الأيقونات -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17 14.5c2.3.6 4 2.2 4 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1-5H5z"/><path d="M4 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 4 3v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a3 3 0 0 0 0-3z"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="m5 19 14-14"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11z"/><path d="m3 6.5 9 4.5 9-4.5M7.5 4.2l9 4.5M12 11v11"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 9h4l3 3v5h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M10 20h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-3v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H4v-3h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3 1.6 1.6 0 0 0 1-1.5V3h3v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1H21v3h-.2a1.6 1.6 0 0 0-1.4 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5L3.5 11 10 9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="/store" aria-label="الصفحة الرئيسية للوحة">
+        <span class="brand-mark">a</span>
+        <span class="brand-text">alassli<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="store-switcher" type="button" data-toast="سيتم فتح قائمة المتاجر قريبًا">
+        <span class="switcher-icon"><svg><use href="#i-store"/></svg></span>
+        <span class="switcher-text"><small>المتجر الحالي</small><b>متجر alassli الرئيسي</b></span>
+        <svg class="switcher-chev"><use href="#i-chevron"/></svg>
+      </button>
+
+      <nav class="nav-groups" aria-label="أقسام اللوحة">
+        <div class="nav-group">
+          <p class="nav-label">الرئيسية</p>
+          <button class="nav-item active" data-section="نظرة عامة" data-icon="i-home"><svg><use href="#i-home"/></svg><span>نظرة عامة</span></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">التجارة</p>
+          <button class="nav-item" data-section="المنتجات" data-icon="i-box"><svg><use href="#i-box"/></svg><span>المنتجات</span></button>
+          <button class="nav-item" data-section="الطلبات" data-icon="i-cart"><svg><use href="#i-cart"/></svg><span>الطلبات</span></button>
+          <button class="nav-item" data-section="العملاء" data-icon="i-users"><svg><use href="#i-users"/></svg><span>العملاء</span></button>
+          <button class="nav-item" data-section="التقييمات" data-icon="i-star"><svg><use href="#i-star"/></svg><span>التقييمات</span></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">السوق</p>
+          <button class="nav-item" data-section="الكتالوج" data-icon="i-grid"><svg><use href="#i-grid"/></svg><span>الكتالوج</span></button>
+          <button class="nav-item" data-section="البائعون" data-icon="i-store"><svg><use href="#i-store"/></svg><span>البائعون</span></button>
+          <button class="nav-item" data-section="العمولات" data-icon="i-percent"><svg><use href="#i-percent"/></svg><span>العمولات</span></button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">التشغيل</p>
+          <button class="nav-item" data-section="المخزون" data-icon="i-package"><svg><use href="#i-package"/></svg><span>المخزون</span></button>
+          <button class="nav-item" data-section="التسليمات" data-icon="i-truck"><svg><use href="#i-truck"/></svg><span>التسليمات</span></button>
+          <button class="nav-item" data-section="الفواتير" data-icon="i-receipt"><svg><use href="#i-receipt"/></svg><span>الفواتير</span></button>
+          <button class="nav-item" data-section="التقارير" data-icon="i-chart"><svg><use href="#i-chart"/></svg><span>التقارير</span></button>
+        </div>
+      </nav>
+
+      <div class="support-card">
+        <div class="support-icon"><svg><use href="#i-spark"/></svg></div>
+        <div class="support-copy"><strong>تحتاج مساعدة؟</strong><span>فريق المنصة متاح على مدار الساعة</span></div>
+        <button type="button" data-toast="سيتم فتح مركز المساعدة قريبًا">زيارة مركز المساعدة <svg><use href="#i-arrow-left"/></svg></button>
+      </div>
+
+      <div class="sidebar-foot">
+        <span>alassli platform v0.1</span>
+        <div>
+          <button type="button" data-toast="لا توجد تنبيهات جديدة" aria-label="التنبيهات"><svg><use href="#i-bell"/></svg></button>
+          <button type="button" data-toast="التوثيق قيد الإعداد" aria-label="التوثيق">?</button>
+          <button type="button" data-toast="النظام محدّث" aria-label="الحالة"><svg><use href="#i-check"/></svg></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="فتح القائمة"><svg><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><span>لوحة التحكم</span><svg><use href="#i-chevron"/></svg><b id="crumbCurrent">نظرة عامة</b></div>
+        <div class="search-wrap">
+          <svg class="search-icon"><use href="#i-search"/></svg>
+          <input id="globalSearch" type="search" placeholder="ابحث عن منتج، طلب، أو عميل..." aria-label="البحث العام" />
+          <kbd>⌘ K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" data-toast="لا توجد رسائل جديدة" aria-label="الرسائل"><svg><use href="#i-cart"/></svg></button>
+          <button class="icon-btn" data-toast="لا توجد تنبيهات حاليًا" aria-label="التنبيهات"><svg><use href="#i-bell"/></svg></button>
+          <button class="icon-btn hide-sm" data-toast="الإعدادات قيد الإعداد" aria-label="الإعدادات"><svg><use href="#i-settings"/></svg></button>
+          <a class="ghost-btn hide-sm" href="/shop" target="_blank" rel="noopener">عرض المتجر <svg><use href="#i-external"/></svg></a>
+          <button class="primary-btn" id="newProduct"><svg><use href="#i-plus"/></svg><span>منتج جديد</span></button>
+          <button class="avatar" data-toast="قائمة الحساب" aria-label="حساب المستخدم">م</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">13 ديسمبر 2026</p>
+            <h1 id="pageTitle">نظرة عامة</h1>
+            <p class="muted">تابع أداء متجرك وأدر منصتك من مكان واحد.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="date-pill" data-toast="اختيار الفترة الزمنية">آخر 7 أيام <svg><use href="#i-chevron"/></svg></button>
+            <div class="sync-status">لم يُربط مصدر بيانات</div>
+          </div>
+        </div>
+
+        <!-- المؤشرات الرئيسية -->
+        <section class="metric-grid" aria-label="المؤشرات الرئيسية">
+          <article class="metric-card" data-metric="sales">
+            <div class="metric-top"><span class="metric-icon mint"><svg><use href="#i-trend"/></svg></span><span class="change">—</span></div>
+            <span class="metric-label">مبيعات اليوم</span>
+            <strong class="metric-value">—</strong>
+            <div class="spark"><svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="" fill="none" stroke="#34d3a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </article>
+          <article class="metric-card" data-metric="orders">
+            <div class="metric-top"><span class="metric-icon blue"><svg><use href="#i-cart"/></svg></span><span class="change">—</span></div>
+            <span class="metric-label">طلبات اليوم</span>
+            <strong class="metric-value">—</strong>
+            <div class="spark"><svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="" fill="none" stroke="#5aa9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </article>
+          <article class="metric-card" data-metric="customers">
+            <div class="metric-top"><span class="metric-icon violet"><svg><use href="#i-users"/></svg></span><span class="change">—</span></div>
+            <span class="metric-label">عملاء جدد</span>
+            <strong class="metric-value">—</strong>
+            <div class="spark"><svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </article>
+          <article class="metric-card" data-metric="visitors">
+            <div class="metric-top"><span class="metric-icon amber"><svg><use href="#i-chart"/></svg></span><span class="change">—</span></div>
+            <span class="metric-label">زوار المتجر</span>
+            <strong class="metric-value">—</strong>
+            <div class="spark"><svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="" fill="none" stroke="#f5b94d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </article>
+        </section>
+
+        <!-- الكتالوج + الطلبات -->
+        <section class="dashboard-grid">
+          <article class="panel catalog-panel">
+            <div class="panel-head">
+              <div><h2>كتالوج المنتجات</h2><span class="muted">آخر المنتجات المنشورة في السوق</span></div>
+              <button class="text-btn" data-toast="سيتم فتح الكتالوج الكامل قريبًا">عرض الكل <svg><use href="#i-arrow-left"/></svg></button>
+            </div>
+            <div class="filters">
+              <div class="filter-list">
+                <button class="filter active" data-filter="all">الكل</button>
+                <button class="filter" data-filter="digital">منتجات رقمية</button>
+                <button class="filter" data-filter="service">خدمات تقنية</button>
+                <button class="filter" data-filter="project">مشاريع</button>
+              </div>
+              <div class="view-toggle" role="group" aria-label="طريقة العرض">
+                <button class="selected" data-view="grid" aria-label="عرض الشبكة"><svg><use href="#i-grid"/></svg></button>
+                <button data-view="list" aria-label="عرض القائمة"><svg><use href="#i-menu"/></svg></button>
+              </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+            <p class="empty-note panel-empty" id="catalogEmpty">لا توجد منتجات منشورة حاليًا.</p>
+          </article>
+
+          <aside class="side-stack">
+            <article class="panel orders-panel">
+              <div class="panel-head"><h2>الطلبات الحديثة</h2><button class="text-btn" data-toast="سيتم فتح كل الطلبات">عرض الكل <svg><use href="#i-arrow-left"/></svg></button></div>
+              <p class="empty-note panel-empty">لا توجد طلبات حديثة.</p>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-head"><h2>إجراءات سريعة</h2></div>
+              <div class="quick-actions">
+                <button data-toast="سيتم إنشاء منتج جديد"><svg><use href="#i-plus"/></svg><span>منتج جديد</span></button>
+                <button data-toast="سيتم فتح الطلبات"><svg><use href="#i-cart"/></svg><span>طلب جديد</span></button>
+                <button data-toast="سيتم فتح المخزون"><svg><use href="#i-package"/></svg><span>إضافة مخزون</span></button>
+                <button data-toast="سيتم إنشاء فاتورة"><svg><use href="#i-receipt"/></svg><span>فاتورة جديدة</span></button>
+              </div>
+            </article>
+          </aside>
+        </section>
+
+        <!-- التحليلات -->
+        <section class="analytics-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div><h2>المبيعات والأداء</h2><span class="muted">ملخص آخر 7 أيام</span></div>
+              <div class="chart-tabs">
+                <button class="active">المبيعات</button><button>الطلبات</button><button>التذاكر</button>
+                <select aria-label="الفترة"><option>7 أيام</option><option>30 يومًا</option></select>
+              </div>
+            </div>
+            <div class="chart-area">
+              <svg viewBox="0 0 700 230" preserveAspectRatio="none" aria-hidden="true"><path class="grid-lines" d="M0 20H700M0 75H700M0 130H700M0 185H700"/></svg>
+              <p class="empty-note chart-empty">لا توجد بيانات مبيعات متاحة.</p>
+            </div>
+          </article>
+          <article class="panel channels-panel">
+            <div class="panel-head"><div><h2>المبيعات حسب القناة</h2><span class="muted">توزيع القنوات</span></div></div>
+            <p class="empty-note panel-empty">لا توجد بيانات قنوات متاحة.</p>
+          </article>
+        </section>
+
+        <!-- تحليل السوق -->
+        <section class="market-grid" aria-label="تحليل السوق">
+          <article class="panel market-card">
+            <div class="panel-head"><div><h2>حصة السوق</h2><span class="muted">توزيع المبيعات حسب القناة</span></div><svg class="market-ic"><use href="#i-percent"/></svg></div>
+            <div class="bars" id="shareBars"></div>
+          </article>
+          <article class="panel market-card">
+            <div class="panel-head"><div><h2>نمو القطاع</h2><span class="muted">آخر 7 أيام</span></div><svg class="market-ic"><use href="#i-trend"/></svg></div>
+            <div class="mini-bars" id="growthBars"></div>
+            <p class="market-foot"><span class="change" id="growthPct">—</span> مقارنة بالأسبوع الماضي</p>
+          </article>
+          <article class="panel market-card">
+            <div class="panel-head"><div><h2>متوسط قيمة الطلب</h2><span class="muted">مؤشر السوق</span></div><svg class="market-ic"><use href="#i-receipt"/></svg></div>
+            <div class="market-split">
+              <div>
+                <div class="market-amount" id="avgOrder">—</div>
+                <div class="market-lines"><span><i></i>بدون بيانات مقارنة</span></div>
+              </div>
+              <div class="market-ring"><b>—</b></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="insight-banner">
+          <div class="insight-art"><svg><use href="#i-spark"/></svg></div>
+          <div class="insight-copy">
+            <span class="eyebrow">رؤية alassli الذكية</span>
+            <h2>لا توجد رؤى متاحة حاليًا</h2>
+            <p>ستظهر التوصيات هنا بعد ربط مصدر البيانات وتوفّر سجل كافٍ.</p>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>© 2026 alassli —جميع الحقوق محفوظة.</span><a href="/shop" target="_blank" rel="noopener">زيارة المتجر العام <svg><use href="#i-external"/></svg></a></footer>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

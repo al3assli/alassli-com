@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة منصة alassli — لوحة العمليات</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="mobileMenu" class="icon-btn" aria-label="فتح القائمة" data-toast="القائمة الجانبية">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h18M3 6h18M3 18h18"/>
+      </svg>
+    </button>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" width="32" height="32" fill="none"><path d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 10 16 14.5 6.5 10 16 7.5z" stroke="#fff" stroke-width="1.5"/></svg>
+      <span>إدارة alassli</span>
+      <span class="badge">عمليات</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="search-wrapper">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="search" id="globalSearch" placeholder="البحث: مؤسسات، بائعين، فواتير..." aria-label="بحث عام">
+    </div>
+    <div class="user-menu">
+      <button class="icon-btn" data-toast="الإشعارات" aria-label="الإشعارات">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-badge" hidden>0</span>
+      </button>
+      <div class="avatar" data-toast="القائمة الشخصية">مدير العمليات</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="القائمة الرئيسية">
+      <nav class="nav">
+        <div class="nav-section">
+          <span class="nav-section-title">الرئيسية</span>
+          <button class="nav-item active" data-section="overview" data-toast="افتتاح لوحة الملخص">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>الملخص</span>
+          </button>
+          <button class="nav-item" data-section="metrics" data-toast="المؤشرات التفصيلية">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/><path d="M2 20h20"/></svg>
+            <span>المؤشرات</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">الإدارة</span>
+          <button class="nav-item" data-section="organizations" data-toast="إدارة المؤسسات والاشتراكات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>المؤسسات</span>
+            <span class="nav-badge" id="orgBadge" hidden>0</span>
+          </button>
+          <button class="nav-item" data-section="vendors" data-toast="إدارة البائعين و KYC">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>البائعون</span>
+            <span class="nav-badge" id="vendorBadge" hidden>0</span>
+          </button>
+          <button class="nav-item" data-section="invoices" data-toast="إدارة الفواتير والمدفوعات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>الفواتير</span>
+            <span class="nav-badge" id="invoiceBadge" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">التقارير</span>
+          <button class="nav-item" data-section="reports-mrr" data-toast="تقرير الإيرادات المتكررة">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>MRR والإيرادات</span>
+          </button>
+          <button class="nav-item" data-section="reports-org-health" data-toast="صحة المؤسسات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>صحة المؤسسات</span>
+          </button>
+          <button class="nav-item" data-section="reports-vendor-onboarding" data-toast="خط أنابيب البائعين">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Onboarding البائعين</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">النظام</span>
+          <button class="nav-item" data-section="audit-log" data-toast="سجل التدقيق">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>سجل التدقيق</span>
+          </button>
+          <button class="nav-item" data-section="impersonation" data-toast="جلسات انتحال الشخصية">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6M1 12h6m6 0h6"/></svg>
+            <span>انتحال الشخصية</span>
+            <span class="nav-badge" id="impersonationBadge" hidden>0</span>
+          </button>
+          <button class="nav-item" data-section="plans" data-toast="إدارة خطط الاشتراك">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span>الخطط</span>
+          </button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="version">v0.1.0-admin</span>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <main id="mainContent" class="main-content" role="main">
+      <!-- OVERVIEW SECTION -->
+      <section id="section-overview" class="page-section active" aria-labelledby="overview-title">
+        <header class="page-header">
+          <h1 id="overview-title">الملخص التنفيذي</h1>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="refreshOverview" data-toast="تحديث البيانات">تحديث</button>
+          </div>
+        </header>
+        <div class="metrics-grid" id="overviewMetrics"></div>
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>الإيرادات الشهرية (30 يوم)</h3>
+            <div class="chart-placeholder" id="revChart">جاري التحميل...</div>
+          </div>
+          <div class="chart-card">
+            <h3>الاشتراكات حسب الخطة</h3>
+            <div class="chart-placeholder" id="planChart">جاري التحميل...</div>
+          </div>
+        </div>
+        <div class="table-card">
+          <h3>أحدث المؤسسات</h3>
+          <div class="table-wrapper" id="recentOrgsTable">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- METRICS SECTION -->
+      <section id="section-metrics" class="page-section" aria-labelledby="metrics-title">
+        <header class="page-header">
+          <h1 id="metrics-title">المؤشرات التفصيلية</h1>
+        </header>
+        <div class="metrics-grid" id="detailedMetrics"></div>
+      </section>
+
+      <!-- ORGANIZATIONS SECTION -->
+      <section id="section-organizations" class="page-section" aria-labelledby="orgs-title">
+        <header class="page-header">
+          <h1 id="orgs-title">المؤسسات والاشتراكات</h1>
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="orgStatusFilter" class="select">
+                <option value="">جميع الحالات</option>
+                <option value="active">نشط</option>
+                <option value="trialing">تجريبي</option>
+                <option value="past_due">متأخر الدفع</option>
+                <option value="cancelled">ملغى</option>
+                <option value="expired">منتهي</option>
+              </select>
+              <select id="orgPlanFilter" class="select">
+                <option value="">جميع الخطط</option>
+                <option value="starter">البداية</option>
+                <option value="growth">النمو</option>
+                <option value="professional">احترافي</option>
+                <option value="enterprise">مؤسسي</option>
+                <option value="custom">مخصص</option>
+              </select>
+            </div>
+          </div>
+        </header>
+        <div class="table-card">
+          <div class="table-wrapper" id="orgsTable">جاري التحميل...</div>
+          <div class="pagination" id="orgsPagination"></div>
+        </div>
+      </section>
+
+      <!-- ORG DETAIL MODAL -->
+      <dialog id="orgDetailModal" class="modal">
+        <form method="dialog">
+          <header class="modal-header">
+            <h2>تفاصيل المؤسسة</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body" id="orgDetailBody">جاري التحميل...</div>
+          <footer class="modal-footer">
+            <button class="btn" value="close">إغلاق</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- VENDORS SECTION -->
+      <section id="section-vendors" class="page-section" aria-labelledby="vendors-title">
+        <header class="page-header">
+          <h1 id="vendors-title">إدارة البائعين و KYC</h1>
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="vendorStatusFilter" class="select">
+                <option value="">جميع الحالات</option>
+                <option value="pending">قيد الانتظار</option>
+                <option value="under_review">قيد المراجعة</option>
+                <option value="approved">معتمد</option>
+                <option value="rejected">مرفوض</option>
+                <option value="suspended">معلق</option>
+                <option value="offboarded">منتهي العلاقة</option>
+              </select>
+              <select id="vendorKycFilter" class="select">
+                <option value="">جميع حالات KYC</option>
+                <option value="not_started">لم يبدأ</option>
+                <option value="in_progress">قيد التقدم</option>
+                <option value="pending_review">بانتظار المراجعة</option>
+                <option value="approved">معتمد</option>
+                <option value="rejected">مرفوض</option>
+              </select>
+            </div>
+          </div>
+        </header>
+        <div class="table-card">
+          <div class="table-wrapper" id="vendorsTable">جاري التحميل...</div>
+          <div class="pagination" id="vendorsPagination"></div>
+        </div>
+      </section>
+
+      <!-- VENDOR DETAIL MODAL -->
+      <dialog id="vendorDetailModal" class="modal">
+        <form method="dialog">
+          <header class="modal-header">
+            <h2>تفاصيل البائع</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body" id="vendorDetailBody">جاري التحميل...</div>
+          <footer class="modal-footer">
+            <button class="btn" value="close">إغلاق</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- KYC REVIEW MODAL -->
+      <dialog id="kycReviewModal" class="modal">
+        <form id="kycReviewForm" method="dialog">
+          <header class="modal-header">
+            <h2>مراجعة KYC</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <div class="form-group">
+              <label>البائع</label>
+              <input type="text" id="kycVendorName" readonly class="form-input">
+              <input type="hidden" id="kycVendorId">
+            </div>
+            <div class="form-group">
+              <label>الحالة الحالية</label>
+              <input type="text" id="kycCurrentStatus" readonly class="form-input">
+            </div>
+            <div class="form-group">
+              <label>القرار <span class="required">*</span></label>
+              <div class="radio-group">
+                <label><input type="radio" name="kycDecision" value="approve" required> موافقة</label>
+                <label><input type="radio" name="kycDecision" value="reject"> رفض</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>السبب / الملاحظات <span class="required">*</span></label>
+              <textarea id="kycReason" class="form-textarea" rows="4" required placeholder="يجب إدخال سبب لا يقل عن 5 أحرف"></textarea>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-primary" id="kycSubmitBtn">إرسال القرار</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- VENDOR STATUS MODAL -->
+      <dialog id="vendorStatusModal" class="modal">
+        <form id="vendorStatusForm" method="dialog">
+          <header class="modal-header">
+            <h2>تغيير حالة البائع</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <div class="form-group">
+              <label>البائع</label>
+              <input type="text" id="vsVendorName" readonly class="form-input">
+              <input type="hidden" id="vsVendorId">
+            </div>
+            <div class="form-group">
+              <label>الحالة الجديدة <span class="required">*</span></label>
+              <select id="vsNewStatus" class="form-select" required>
+                <option value="pending">قيد الانتظار</option>
+                <option value="under_review">قيد المراجعة</option>
+                <option value="approved">معتمد</option>
+                <option value="rejected">مرفوض</option>
+                <option value="suspended">معلق</option>
+                <option value="offboarded">منتهي العلاقة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>السبب <span class="required">*</span></label>
+              <textarea id="vsReason" class="form-textarea" rows="3" required placeholder="يجب إدخال سبب لا يقل عن 5 أحرف"></textarea>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-primary">تطبيق التغيير</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- INVOICES SECTION -->
+      <section id="section-invoices" class="page-section" aria-labelledby="invoices-title">
+        <header class="page-header">
+          <h1 id="invoices-title">الفواتير والمدفوعات</h1>
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="invoiceStatusFilter" class="select">
+                <option value="">جميع الحالات</option>
+                <option value="draft">مسودة</option>
+                <option value="open">مفتوحة</option>
+                <option value="paid">مدفوعة</option>
+                <option value="void">ملغاة</option>
+                <option value="uncollectible">غير قابلة للتحصيل</option>
+              </select>
+              <input type="date" id="invoiceFromDate" class="form-input" placeholder="من تاريخ">
+              <input type="date" id="invoiceToDate" class="form-input" placeholder="إلى تاريخ">
+            </div>
+          </div>
+        </header>
+        <div class="table-card">
+          <div class="table-wrapper" id="invoicesTable">جاري التحميل...</div>
+          <div class="pagination" id="invoicesPagination"></div>
+        </div>
+      </section>
+
+      <!-- REPORTS: MRR -->
+      <section id="section-reports-mrr" class="page-section" aria-labelledby="mrr-title">
+        <header class="page-header">
+          <h1 id="mrr-title">MRR والإيرادات المتكررة</h1>
+        </header>
+        <div class="metrics-grid" id="mrrMetrics"></div>
+        <div class="table-card">
+          <h3>تفصيل حسب الخطة</h3>
+          <div class="table-wrapper" id="mrrTable">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- REPORTS: ORG HEALTH -->
+      <section id="section-reports-org-health" class="page-section" aria-labelledby="orgHealth-title">
+        <header class="page-header">
+          <h1 id="orgHealth-title">تقرير صحة المؤسسات</h1>
+        </header>
+        <div class="table-card">
+          <div class="table-wrapper" id="orgHealthTable">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- REPORTS: VENDOR ONBOARDING -->
+      <section id="section-reports-vendor-onboarding" class="page-section" aria-labelledby="vendorOnboarding-title">
+        <header class="page-header">
+          <h1 id="vendorOnboarding-title">خط أنابيب Onboarding البائعين</h1>
+        </header>
+        <div class="metrics-grid" id="onboardingMetrics"></div>
+        <div class="table-card">
+          <h3>البائعون حسب المرحلة</h3>
+          <div class="table-wrapper" id="onboardingTable">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- AUDIT LOG -->
+      <section id="section-audit-log" class="page-section" aria-labelledby="auditLog-title">
+        <header class="page-header">
+          <h1 id="auditLog-title">سجل التدقيق</h1>
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="auditActionFilter" class="select">
+                <option value="">جميع الإجراءات</option>
+                <option value="change_plan">تغيير الخطة</option>
+                <option value="cancel_subscription">إلغاء الاشتراك</option>
+                <option value="set_vendor_status">تغيير حالة البائع</option>
+                <option value="review_kyc">مراجعة KYC</option>
+                <option value="mark_invoice_paid">تمييز الفاتورة كمدفوعة</option>
+                <option value="impersonate">انتحال الشخصية</option>
+                <option value="end_impersonation">إنهاء انتحال الشخصية</option>
+              </select>
+              <select id="auditTargetFilter" class="select">
+                <option value="">جميع الأنواع</option>
+                <option value="subscription">اشتراك</option>
+                <option value="vendor">بائع</option>
+                <option value="vendor_onboarding">Onboarding بائع</option>
+                <option value="invoice">فاتورة</option>
+                <option value="user">مستخدم</option>
+                <option value="impersonation_session">جلسة انتحال</option>
+              </select>
+              <input type="date" id="auditFromDate" class="form-input" placeholder="من تاريخ">
+              <input type="date" id="auditToDate" class="form-input" placeholder="إلى تاريخ">
+            </div>
+          </div>
+        </header>
+        <div class="table-card">
+          <div class="table-wrapper" id="auditLogTable">جاري التحميل...</div>
+          <div class="pagination" id="auditLogPagination"></div>
+        </div>
+      </section>
+
+      <!-- IMPERSONATION -->
+      <section id="section-impersonation" class="page-section" aria-labelledby="impersonation-title">
+        <header class="page-header">
+          <h1 id="impersonation-title">جلسات انتحال الشخصية</h1>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="startImpersonationBtn" data-toast="بدء جلسة انتحال جديدة">جلسة جديدة</button>
+          </div>
+        </header>
+        <div class="table-card">
+          <h3>الجلسات النشطة</h3>
+          <div class="table-wrapper" id="activeImpersonationTable">جاري التحميل...</div>
+        </div>
+        <div class="table-card">
+          <h3>سجل الجلسات</h3>
+          <div class="table-wrapper" id="impersonationHistoryTable">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- START IMPERSONATION MODAL -->
+      <dialog id="startImpersonationModal" class="modal">
+        <form id="startImpersonationForm" method="dialog">
+          <header class="modal-header">
+            <h2>بدء جلسة انتحال شخصية</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <div class="form-group">
+              <label>المستخدم المستهدف (ID) <span class="required">*</span></label>
+              <input type="text" id="impTargetUserId" class="form-input" required placeholder="UUID المستخدم">
+            </div>
+            <div class="form-group">
+              <label>المؤسسة (اختياري)</label>
+              <input type="text" id="impTargetOrgId" class="form-input" placeholder="UUID المؤسسة">
+            </div>
+            <div class="form-group">
+              <label>السبب <span class="required">*</span></label>
+              <textarea id="impReason" class="form-textarea" rows="3" required placeholder="يجب إدخال سبب لا يقل عن 10 أحرف"></textarea>
+            </div>
+            <div class="form-group">
+              <label>المدة (دقائق) <span class="required">*</span></label>
+              <input type="number" id="impDuration" class="form-input" value="30" min="5" max="240" required>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-primary">بدء الجلسة</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- PLANS -->
+      <section id="section-plans" class="page-section" aria-labelledby="plans-title">
+        <header class="page-header">
+          <h1 id="plans-title">خطط الاشتراك</h1>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="createPlanBtn" data-toast="إضافة خطة جديدة">خطة جديدة</button>
+          </div>
+        </header>
+        <div class="table-card">
+          <div class="table-wrapper" id="plansTable">جاري التحميل...</div>
+        </div>
+      </section>
+
+      <!-- CREATE/EDIT PLAN MODAL -->
+      <dialog id="planModal" class="modal large">
+        <form id="planForm" method="dialog">
+          <header class="modal-header">
+            <h2 id="planModalTitle">إضافة خطة</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <input type="hidden" id="planId">
+            <div class="form-row">
+              <div class="form-group">
+                <label>الكود <span class="required">*</span></label>
+                <input type="text" id="planCode" class="form-input" required placeholder="مثال: starter_monthly">
+              </div>
+              <div class="form-group">
+                <label>الاسم بالعربية <span class="required">*</span></label>
+                <input type="text" id="planNameAr" class="form-input" required placeholder="مثال: البداية - شهري">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>الاسم بالإنجليزية</label>
+                <input type="text" id="planNameEn" class="form-input" placeholder="Starter Monthly">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>المستوى <span class="required">*</span></label>
+                <select id="planTier" class="form-select" required>
+                  <option value="starter">البداية</option>
+                  <option value="growth">النمو</option>
+                  <option value="professional">احترافي</option>
+                  <option value="enterprise">مؤسسي</option>
+                  <option value="custom">مخصص</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>دورة الفوترة <span class="required">*</span></label>
+                <select id="planInterval" class="form-select" required>
+                  <option value="monthly">شهري</option>
+                  <option value="quarterly">ربع سنوي</option>
+                  <option value="yearly">سنوي</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>السعر (هللات) <span class="required">*</span></label>
+                <input type="number" id="planPrice" class="form-input" required min="0" placeholder="29900 = 299 ر.س">
+              </div>
+              <div class="form-group">
+                <label>أيام التجربة</label>
+                <input type="number" id="planTrialDays" class="form-input" value="0" min="0" max="90">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>الحد الأقصى للمنتجات</label>
+                <input type="number" id="planMaxProducts" class="form-input" min="0" placeholder="فارغ = غير محدود">
+              </div>
+              <div class="form-group">
+                <label>الحد الأقصى للخدمات</label>
+                <input type="number" id="planMaxServices" class="form-input" min="0" placeholder="فارغ = غير محدود">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>التخزين (GB)</label>
+                <input type="number" id="planMaxStorage" class="form-input" min="0" placeholder="فارغ = غير محدود">
+              </div>
+              <div class="form-group">
+                <label>المقاعد</label>
+                <input type="number" id="planMaxSeats" class="form-input" min="0" placeholder="فارغ = غير محدود">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>المتاجر</label>
+                <input type="number" id="planMaxStores" class="form-input" min="0" placeholder="فارغ = غير محدود">
+              </div>
+              <div class="form-group">
+                <label>الطلبات الشهرية</label>
+                <input type="number" id="planMaxOrders" class="form-input" min="0" placeholder="فارغ = غير محدود">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>الميزات (JSON)</label>
+              <textarea id="planFeatures" class="form-textarea" rows="4" placeholder='{"custom_domain": true, "api_access": true, "priority_support": false}'></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group checkbox-group">
+                <label><input type="checkbox" id="planActive" checked> نشطة</label>
+              </div>
+              <div class="form-group checkbox-group">
+                <label><input type="checkbox" id="planPublic" checked> عامة (تظهر في التسعير)</label>
+              </div>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ الخطة</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- CHANGE PLAN MODAL -->
+      <dialog id="changePlanModal" class="modal">
+        <form id="changePlanForm" method="dialog">
+          <header class="modal-header">
+            <h2>تغيير خطة المؤسسة</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <input type="hidden" id="cpOrgId">
+            <div class="form-group">
+              <label>المؤسسة</label>
+              <input type="text" id="cpOrgName" readonly class="form-input">
+            </div>
+            <div class="form-group">
+              <label>الخطة الحالية</label>
+              <input type="text" id="cpCurrentPlan" readonly class="form-input">
+            </div>
+            <div class="form-group">
+              <label>الخطة الجديدة <span class="required">*</span></label>
+              <select id="cpNewPlan" class="form-select" required></select>
+            </div>
+            <div class="form-group checkbox-group">
+              <label><input type="checkbox" id="cpProrate" checked> احتساب نسبي (Proration)</label>
+            </div>
+            <div class="form-group">
+              <label>السبب <span class="required">*</span></label>
+              <textarea id="cpReason" class="form-textarea" rows="3" required placeholder="يجب إدخال سبب لا يقل عن 5 أحرف"></textarea>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-primary">تغيير الخطة</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- CANCEL SUBSCRIPTION MODAL -->
+      <dialog id="cancelSubModal" class="modal">
+        <form id="cancelSubForm" method="dialog">
+          <header class="modal-header">
+            <h2>إلغاء الاشتراك</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <input type="hidden" id="csOrgId">
+            <div class="form-group">
+              <label>المؤسسة</label>
+              <input type="text" id="csOrgName" readonly class="form-input">
+            </div>
+            <div class="form-group checkbox-group">
+              <label><input type="checkbox" id="csImmediate"> إلغاء فوري (ينتهي الآن)</label>
+            </div>
+            <div class="form-group">
+              <label>السبب <span class="required">*</span></label>
+              <textarea id="csReason" class="form-textarea" rows="3" required placeholder="يجب إدخال سبب لا يقل عن 5 أحرف"></textarea>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-danger">تأكيد الإلغاء</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <!-- MARK INVOICE PAID MODAL -->
+      <dialog id="markInvoicePaidModal" class="modal">
+        <form id="markInvoicePaidForm" method="dialog">
+          <header class="modal-header">
+            <h2>تمييز الفاتورة كمدفوعة</h2>
+            <button class="icon-btn" value="close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <input type="hidden" id="mipInvoiceId">
+            <div class="form-group">
+              <label>الفاتورة</label>
+              <input type="text" id="mipInvoiceNumber" readonly class="form-input">
+            </div>
+            <div class="form-group">
+              <label>المبلغ</label>
+              <input type="text" id="mipAmount" readonly class="form-input">
+            </div>
+            <div class="form-group">
+              <label>طريقة الدفع</label>
+              <input type="text" id="mipPaymentMethod" class="form-input" placeholder="مثال: تحويل بنكي، STC Pay">
+            </div>
+            <div class="form-group">
+              <label>مزود الدفع</label>
+              <input type="text" id="mipProvider" class="form-input" placeholder="مثال: stripe، moyasar">
+            </div>
+            <div class="form-group">
+              <label>مرجع الدفع</label>
+              <input type="text" id="mipReference" class="form-input" placeholder="رقم العملية أو المرجع">
+            </div>
+            <div class="form-group">
+              <label>السبب <span class="required">*</span></label>
+              <textarea id="mipReason" class="form-textarea" rows="3" required placeholder="يجب إدخال سبب لا يقل عن 5 أحرف"></textarea>
+            </div>
+          </div>
+          <footer class="modal-footer">
+            <button type="button" class="btn" value="cancel">إلغاء</button>
+            <button type="submit" class="btn btn-primary">تمييز كمدفوعة</button>
+          </footer>
+        </form>
+      </dialog>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
