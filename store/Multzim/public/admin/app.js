@@ -23,8 +23,41 @@
   }
 
   // API Base
-  const API_BASE = window.location.origin + "/api/v1";
-  const AUTH_TOKEN = localStorage.getItem("admin_token") || ""; // Should be set after login
+  const API_BASE = "https://api.alassli.com/api/v1";
+  const AUTH_TOKEN = localStorage.getItem("access_token") || localStorage.getItem("admin_token") || "";
+  const USER_ROLE = localStorage.getItem("user_role") || "";
+
+  // فحص المصادقة والصلاحية قبل تحميل لوحة الإدارة
+  async function checkAuth() {
+    if (!AUTH_TOKEN) {
+      window.location.href = "/login.html";
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/auth/me`, {
+        headers: { "Authorization": `Bearer ${AUTH_TOKEN}` }
+      });
+      if (!res.ok) {
+        localStorage.removeItem("access_token");
+        window.location.href = "/login.html";
+        return;
+      }
+      const user = await res.json();
+      // فقط الإدارة والموظفون يمكنهم دخول لوحة الإدارة
+      if (!["admin", "platform_staff"].includes(user.role)) {
+        window.location.href = "/store.html";
+        return;
+      }
+      // إخفاء أقسام خاصة بالإدارة العليا فقط عن الموظفين العاديين
+      if (user.role !== "admin") {
+        document.querySelectorAll("[data-role=admin-only]").forEach(el => el.style.display = "none");
+      }
+    } catch {
+      window.location.href = "/login.html";
+    }
+  }
+
+  checkAuth();
 
   async function api(path, options = {}) {
     const headers = {

@@ -1,12 +1,44 @@
-/* alassli — تفاعلات لوحة المتجر */
+/* alassli — تفاعلات لوحة المتجر (مع الصلاحيات والأدوار) */
 (function () {
   "use strict";
 
+  const API_BASE = "https://api.alassli.com/api/v1";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+  const AUTH_TOKEN = localStorage.getItem("access_token") || "";
+  const USER_ROLE = localStorage.getItem("user_role") || "customer";
+
   const toast = $("#toast");
   let toastTimer;
+
+  // فحص المصادقة والصلاحية قبل تحميل لوحة التحكم
+  async function checkAuth() {
+    if (!AUTH_TOKEN) {
+      window.location.href = "/login.html";
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/auth/me`, {
+        headers: { "Authorization": `Bearer ${AUTH_TOKEN}` }
+      });
+      if (!res.ok) {
+        localStorage.removeItem("access_token");
+        window.location.href = "/login.html";
+        return;
+      }
+      const user = await res.json();
+      if (user.role === "customer") {
+        // العملاء لا يمكنهم دخول لوحة التحكم الخاصة بالتجار
+        const adminSections = document.querySelectorAll("[data-role=vendor-only]");
+        adminSections.forEach(el => el.style.display = "none");
+      }
+    } catch {
+      window.location.href = "/login.html";
+    }
+  }
+
+  checkAuth();
   function showToast(message) {
     if (!toast) return;
     toast.textContent = message;
@@ -176,10 +208,10 @@
   }
 
   async function loadDashboardData() {
-    const base = window.location.origin;
+    const headers = AUTH_TOKEN ? { "Authorization": `Bearer ${AUTH_TOKEN}` } : {};
     const [mRes, kRes] = await Promise.allSettled([
-      fetch(`${base}/api/v1/dashboard/metrics`),
-      fetch(`${base}/api/v1/dashboard/market`)
+      fetch(`${API_BASE}/dashboard/metrics`, { headers }),
+      fetch(`${API_BASE}/dashboard/market`, { headers })
     ]);
     const metrics = mRes.status === "fulfilled" && mRes.value.ok
       ? (await mRes.value.json()).data?.metrics : [];
