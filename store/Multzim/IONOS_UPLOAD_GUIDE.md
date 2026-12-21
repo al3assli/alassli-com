@@ -10,18 +10,22 @@
 
 ```
 ionos_upload/
-├── store/          → لوحة التحكم (لأصحاب المتاجر)
-│   ├── store.html
+├── store/          → صفحة المتجر الثابتة (معلوماتية: أخبار/كوبونات)
+│   ├── store.html  (انسخها كما هي إلى public_html/store.html)
 │   ├── styles.css
 │   └── app.js
 ├── shop/           → واجهة المتجر (للعملاء)
 │   ├── shop.html
 │   ├── styles.css
 │   └── app.js
-└── admin/          → لوحة الإدارة العليا
-    ├── admin.html
-    ├── styles.css
-    └── app.js
+├── admin/          → لوحة الإدارة العليا
+│   ├── admin.html
+│   ├── styles.css
+│   └── app.js
+└── auth/           → صفحات التسجيل/الدخول (إن لزم)
+    ├── register.html
+    ├── register.css
+    └── register.js
 ```
 
 كل ملف تم تعديله ليتصل بـ **منصة API على `https://api.alassli.com`**.
@@ -52,23 +56,13 @@ ionos_upload/
 
 ## 📤 الخطوة 3: رفع واجهة لوحة التحكم (store.html)
 
-### الطريقة أ: الرفع كملف واحد (الأسرع)
+### الطريقة أ (موصى بها): الرفع كملف واحد
 
 1. في File Manager، اضغط على زر **Upload** (رفع)
-2. اختر الملف `store.html` من مجلد `ionos_upload/store/` على جهازك
-3. ارفعه إلى المجلد الرئيسي `public_html`
-4. الرابط النهائي سيكون: `https://alassli.com/store.html`
+2. ارفع ملف `store.html` من مجلد `ionos_upload/store/` إلى المجلد الرئيسي `public_html`
+3. الرابط النهائي سيكون: `https://alassli.com/store.html`
 
-### الطريقة ب: الرفع في مجلد منفصل (أكثر تنظيمًا)
-
-1. في File Manager، اضغط على **New Directory** (مجلد جديد)
-2. سميه `store`
-3. ادخل إلى المجلد `store`
-4. ارفع الملفات الثلاثة:
-   - `store.html` → أعد تسميته إلى `index.html`
-   - `styles.css`
-   - `app.js`
-5. الرابط النهائي سيكون: `https://alassli.com/store/` أو `https://alassli.com/store/index.html`
+> **ملاحظة:** نسخة `store.html` في الجذر هي الصفحة الثابتة المعلوماتية (أخبار الأسواق/الكوبونات) وتستخدم `styles.css` و`main.js` من الجذر — لا ترفع `store/styles.css` أو `store/app.js` إلى الجذر حتى لا تستبدل ملفات الموقع. لوحة التحكم التفاعلية متاحة على `https://api.alassli.com/store`.
 
 ---
 
