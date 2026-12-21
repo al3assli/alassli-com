@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createMockDb, makeReq } from './mock-db.js';
-import { handleAuthMe, handleLogin, handleLogout, handleRefresh, handleRegister } from '../src/routes/auth.js';
+import { handleChangePassword, handleAuthMe, handleLogin, handleLogout, handleRefresh, handleRegister } from '../src/routes/auth.js';
 
 const BASE_USER = {
   full_name: 'أحمد التجار',
@@ -130,6 +130,76 @@ describe('auth routes', () => {
     assert.equal(result.data.success, true);
     await assert.rejects(
       () => handleAuthMe(db, { headers: {} }, login.data.access_token),
+      (error) => error.status === 401
+    );
+  });
+});
+
+describe('change password', () => {
+  it('changes the password and invalidates the old one', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+
+    const result = await handleChangePassword(
+      db,
+      makeReq({ current_password: BASE_USER.password, new_password: 'NewSecret456!' }),
+      login.data.access_token
+    );
+    assert.equal(result.data.success, true);
+
+    await assert.rejects(
+      () => handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password })),
+      (error) => error.status === 401
+    );
+    const relogin = await handleLogin(db, makeReq({ email: BASE_USER.email, password: 'NewSecret456!' }));
+    assert.ok(relogin.data.access_token);
+  });
+
+  it('rejects a wrong current password with 403', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+    await assert.rejects(
+      () => handleChangePassword(db, makeReq({ current_password: 'wrong-pass', new_password: 'NewSecret456!' }), login.data.access_token),
+      (error) => error.status === 403 && error.code === 'INVALID_CREDENTIALS'
+    );
+  });
+
+  it('rejects a new password shorter than 8 characters', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+    await assert.rejects(
+      () => handleChangePassword(db, makeReq({ current_password: BASE_USER.password, new_password: 'short' }), login.data.access_token),
+      (error) => error.status === 400
+    );
+  });
+
+  it('rejects a new password identical to the current one', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+    await assert.rejects(
+      () => handleChangePassword(db, makeReq({ current_password: BASE_USER.password, new_password: BASE_USER.password }), login.data.access_token),
+      (error) => error.status === 400
+    );
+  });
+
+  it('requires both password fields', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+    await assert.rejects(
+      () => handleChangePassword(db, makeReq({ current_password: BASE_USER.password }), login.data.access_token),
+      (error) => error.status === 400
+    );
+  });
+
+  it('requires an authenticated session', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () => handleChangePassword(db, makeReq({ current_password: 'old', new_password: 'newpassword' }), undefined),
       (error) => error.status === 401
     );
   });

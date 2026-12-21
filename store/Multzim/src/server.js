@@ -6,7 +6,7 @@ import { URL } from 'node:url';
 import { SupabaseRestClient, SupabaseRestError } from './adapters/supabase-rest.js';
 import { assertTransition } from './domain/state-machines.js';
 import { authToken, json, readJson } from './http.js';
-import { handleAuthMe, handleLogin, handleLogout, handleRefresh, handleRegister } from './routes/auth.js';
+import { handleAuthMe, handleChangePassword, handleLogin, handleLogout, handleRefresh, handleRegister } from './routes/auth.js';
 import { handleAdminRoutes } from './routes/admin.js';
 import {
   createConversation,
@@ -145,6 +145,7 @@ async function route(req, res) {
         'POST /api/v1/auth/refresh',
         'GET /api/v1/auth/me',
         'POST /api/v1/auth/logout',
+        'POST /api/v1/auth/change-password',
         '--- Workspace ---',
         'GET /api/v1/invoices',
         'POST /api/v1/invoices',
@@ -227,6 +228,11 @@ async function route(req, res) {
   if (method === 'POST' && path === '/api/v1/auth/logout') {
     const db = requireSupabase();
     return json(res, 200, await handleLogout(db, req, token));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/change-password') {
+    const db = requireSupabase();
+    return json(res, 200, await handleChangePassword(db, req, token));
   }
 
   // ---- Workspace: invoices ----

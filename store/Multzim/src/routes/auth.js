@@ -308,3 +308,43 @@ export async function handleLogout(db, req, token) {
   }
   return { data: { success: true }, message: 'تم تسجيل الخروج' };
 }
+
+/**
+ * POST /api/v1/auth/change-password
+ * Verifies the current password, then sets a new one for the signed-in user.
+ */
+export async function handleChangePassword(db, req, token) {
+  const activeToken = token || authToken(req);
+  if (!activeToken) fail('Bearer token is required', 401, 'UNAUTHORIZED');
+
+  let authUser;
+  try {
+    authUser = normalizeUser(await db.authUser(activeToken));
+  } catch {
+    fail('Session is invalid or expired', 401, 'UNAUTHORIZED');
+  }
+  if (!authUser?.id || !authUser?.email) fail('Session is invalid or expired', 401, 'UNAUTHORIZED');
+
+  const body = await readJson(req);
+  requireFields(body, ['current_password', 'new_password']);
+  const current = String(body.current_password);
+  const next = String(body.new_password);
+
+  if (next.length < 8) fail('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', 400, 'VALIDATION_ERROR');
+  if (next === current) fail('كلمة المرور الجديدة يجب أن تختلف عن الحالية', 400, 'VALIDATION_ERROR');
+
+  // Verify the current password by re-authenticating before changing it.
+  try {
+    await db.authToken({ email: authUser.email, password: current }, 'password');
+  } catch {
+    fail('كلمة المرور الحالية غير صحيحة', 403, 'INVALID_CREDENTIALS');
+  }
+
+  try {
+    await db.authUpdateUser(activeToken, { password: next });
+  } catch (error) {
+    throw Object.assign(new Error('تعذر تغيير كلمة المرور، حاول مجددًا'), { status: error.status || 502, code: 'PASSWORD_CHANGE_FAILED' });
+  }
+
+  return { data: { success: true }, message: 'تم تغيير كلمة المرور بنجاح' };
+}

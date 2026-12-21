@@ -113,6 +113,11 @@ export class SupabaseRestClient {
     return this.authRequest('/auth/v1/user', { token });
   }
 
+  // Self-service update of the authenticated user (e.g. { password }).
+  authUpdateUser(token, body) {
+    return this.authRequest('/auth/v1/user', { method: 'PUT', body, token });
+  }
+
   authLogout(token) {
     return this.authRequest('/auth/v1/logout', { method: 'POST', token });
   }

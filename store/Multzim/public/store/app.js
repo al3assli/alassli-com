@@ -811,6 +811,49 @@
     window.location.href = LOGIN_URL;
   });
 
+  // ---------- تغيير كلمة المرور ----------
+  const cpModal = $("#changePasswordModal");
+  const cpForm = $("#changePasswordForm");
+  function openChangePassword() {
+    if (!cpModal) return;
+    cpForm?.reset();
+    inlineAlert("#cpFeedback", "");
+    cpModal.hidden = false;
+    $("#cpCurrent")?.focus();
+  }
+  function closeChangePassword() {
+    if (cpModal) cpModal.hidden = true;
+  }
+  $("#changePasswordBtn")?.addEventListener("click", openChangePassword);
+  $("#closeChangePassword")?.addEventListener("click", closeChangePassword);
+  cpModal?.addEventListener("click", (event) => { if (event.target === cpModal) closeChangePassword(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && cpModal && !cpModal.hidden) closeChangePassword();
+  });
+
+  cpForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    inlineAlert("#cpFeedback", "");
+    const current = $("#cpCurrent")?.value || "";
+    const next = $("#cpNew")?.value || "";
+    const confirm = $("#cpConfirm")?.value || "";
+    if (!current) { inlineAlert("#cpFeedback", "أدخل كلمة المرور الحالية."); return; }
+    if (next.length < 8) { inlineAlert("#cpFeedback", "كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل."); return; }
+    if (next !== confirm) { inlineAlert("#cpFeedback", "كلمتا المرور الجديدة غير متطابقتين."); return; }
+    if (next === current) { inlineAlert("#cpFeedback", "كلمة المرور الجديدة يجب أن تختلف عن الحالية."); return; }
+    const button = $("#cpSubmit");
+    if (button) button.disabled = true;
+    try {
+      await fetchJson("/auth/change-password", { method: "POST", body: { current_password: current, new_password: next } });
+      closeChangePassword();
+      showToast("تم تغيير كلمة المرور بنجاح.");
+    } catch (error) {
+      inlineAlert("#cpFeedback", error.message || "تعذر تغيير كلمة المرور.");
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
   // التحميل الأول بعد التحقق من الجلسة
   authenticate().then((ok) => {
     if (!ok) return;

@@ -41,6 +41,7 @@
     <symbol id="i-support" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a3.5 3.5 0 0 0 7 0V12a3.5 3.5 0 0 0-7 0z"/><path d="M4.5 12H7M17 12h2.5"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M9 12h10"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="4"/><path d="m11 13 7.5-7.5M15 4.5l3 3M18.5 4l2.5 2.5"/></symbol>
   </svg>
 
   <div class="app-shell">
@@ -121,6 +122,7 @@
             <span class="avatar" id="userAvatar" aria-hidden="true">—</span>
             <span class="user-meta"><b id="userDisplay"></b><small id="userEmail"></small></span>
           </div>
+          <button class="icon-btn" id="changePasswordBtn" aria-label="تغيير كلمة المرور" title="تغيير كلمة المرور"><svg><use href="#i-key"/></svg></button>
           <button class="icon-btn logout-btn" id="logoutBtn" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg><use href="#i-logout"/></svg></button>
         </div>
       </header>
@@ -413,6 +415,35 @@
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </main>
   </div>
+
+  <!-- نافذة تغيير كلمة المرور -->
+  <div class="modal-overlay" id="changePasswordModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+      <div class="modal-head">
+        <h2 id="changePasswordTitle">تغيير كلمة المرور</h2>
+        <button class="icon-btn" id="closeChangePassword" type="button" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <form id="changePasswordForm" novalidate>
+        <label class="field">
+          <span>كلمة المرور الحالية</span>
+          <input id="cpCurrent" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </label>
+        <label class="field">
+          <span>كلمة المرور الجديدة</span>
+          <input id="cpNew" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" required minlength="8" />
+        </label>
+        <label class="field">
+          <span>تأكيد كلمة المرور الجديدة</span>
+          <input id="cpConfirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" required />
+        </label>
+        <div class="inline-alert" id="cpFeedback" role="alert" hidden></div>
+        <div class="form-actions-row">
+          <button class="primary-btn" type="submit" id="cpSubmit">حفظ كلمة المرور</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="/store/app.js?v=2"></script>
 </body>
 </html>

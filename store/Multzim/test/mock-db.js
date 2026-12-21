@@ -133,6 +133,13 @@ export function createMockDb(initial = {}) {
       return { message: 'Logout succeeded' };
     },
 
+    async authUpdateUser(token, body) {
+      const user = state.sessions.get(token);
+      if (!user) throw Object.assign(new Error('invalid token'), { status: 401 });
+      if (body && body.password !== undefined) state.passwords.set(user.email, String(body.password));
+      return { id: user.id, email: user.email };
+    },
+
     async select(table, query) {
       return applyQuery(state[table] || [], query);
     },
