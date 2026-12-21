@@ -360,8 +360,11 @@ export async function handleForgotPassword(db, req) {
   const email = clean(body.email, 200).toLowerCase();
   if (!EMAIL_RE.test(email)) fail('صيغة البريد الإلكتروني غير صحيحة', 400, 'VALIDATION_ERROR');
 
-  const base = String(process.env.APP_URL || 'https://api.alassli.com').replace(/\/$/, '');
-  const redirectTo = `${base}/store/reset-password.html`;
+  // The recovery link must point at a URL present in the Supabase project's
+  // Redirect URLs allow-list. Default to the canonical public API domain that
+  // serves /store/reset-password.html (overridable for other environments).
+  const resetBase = String(process.env.RESET_BASE_URL || 'https://api.alassli.com').replace(/\/$/, '');
+  const redirectTo = `${resetBase}/store/reset-password.html`;
 
   try {
     await db.authRecover(email, redirectTo);
