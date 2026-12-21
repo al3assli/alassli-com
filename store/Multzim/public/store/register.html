@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="إنشاء حساب جديد على منصة alassli." />
+  <meta name="theme-color" content="#080d1a" />
+  <title>alassli — إنشاء حساب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/store/auth.css?v=1" />
+</head>
+<body>
+  <main class="auth-card wide">
+    <a class="brand" href="/store" aria-label="alassli">
+      <span class="brand-mark">a</span>
+      <span class="brand-text">alassli<span class="brand-dot">.</span></span>
+    </a>
+
+    <h1>إنشاء حساب جديد</h1>
+    <p class="auth-sub">انضم إلى alassli كتاجر أو مطوّر أو عميل، وابدأ إدارة أعمالك من لوحة واحدة.</p>
+
+    <form id="registerForm" novalidate>
+      <div class="two-col">
+        <label class="field">
+          <span>الاسم الكامل</span>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" placeholder="الاسم الثلاثي" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span>نوع الحساب</span>
+          <select id="role" name="role">
+            <option value="customer">عميل</option>
+            <option value="vendor">تاجر</option>
+            <option value="developer">مطوّر</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="two-col">
+        <label class="field">
+          <span>البريد الإلكتروني</span>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required />
+        </label>
+        <label class="field">
+          <span>رقم الجوال (اختياري)</span>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+9665xxxxxxxx" maxlength="40" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>كلمة المرور</span>
+        <input id="password" name="password" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" required minlength="8" />
+      </label>
+
+      <label class="field">
+        <span>اسم المتجر أو المنشأة (اختياري)</span>
+        <input id="organization_name" name="organization_name" type="text" placeholder="يُستخدم لإنشاء منظمتك في المنصة" maxlength="160" />
+      </label>
+
+      <button class="auth-btn" type="submit" id="submitBtn">إنشاء الحساب</button>
+      <p class="auth-message" id="message" role="alert" aria-live="polite"></p>
+    </form>
+
+    <p class="auth-foot">لديك حساب بالفعل؟ <a href="/store/login.html">تسجيل الدخول</a></p>
+    <p class="auth-note">يُفعَّل الحساب فورًا ويمكن إكمال توثيق التاجر (KYC) لاحقًا من لوحة التحكم.</p>
+  </main>
+
+  <script src="/store/register.js?v=1"></script>
+</body>
+</html>

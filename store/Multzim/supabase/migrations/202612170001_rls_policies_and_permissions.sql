@@ -1,242 +1,98 @@
 -- ============================================================================
--- Migration: تفعيل الصلاحيات (RLS) وربطها بالمناطق والمستخدمين
--- المنصة: alassli商业 Platform
+-- Migration:politiques RLS وأذونات الوصول (نسخة مصححة)
+-- المنصة: alassli Platform
 -- التاريخ: 17 ديسمبر 2026
+-- ملاحظة:这个文件 يُطبق مرة واحدة على Supabase؛ جميع الجمل idempotent.
 -- ============================================================================
 
--- ============================================================================
--- 1. تفعيل RLS على جميع الجداول الحساسة
--- ============================================================================
+-- 1) التأكد من تفعيل RLS على الجداول الحساسة الموجودة فعلياً
+do $$
+declare
+  t text;
+begin
+  foreach t in array array[
+    'profiles','organizations','organization_members','platform_roles',
+    'vendors','vendor_stores','products','services','carts','orders',
+    'invoices','invoice_items','conversations','conversation_members',
+    'messages','support_tickets','notifications','organization_subscriptions'
+  ] loop
+    if exists (select 1 from pg_tables where schemaname = 'public' and tablename = t) then
+      execute format('alter table public.%I enable row level security', t);
+    end if;
+  end loop;
+end $$;
 
-ALTER TABLE public.organizations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.vendors ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.services ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.invoices ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+-- 2) عمود البريد في الملف الشخصي (يستخدمه البحث عن جهة اتصال)
+alter table public.profiles add column if not exists email text;
 
--- ============================================================================
--- 2. جدول الملفات الشخصية (profiles) - الربط بين auth.users والأدوار
--- ============================================================================
+update public.profiles p
+   set email = u.email
+  from auth.users u
+ where p.id = u.id
+   and p.email is distinct from u.email;
 
-CREATE TABLE IF NOT EXISTS public.profiles (
-  id UUID REFERENCES auth.users(id) ON DELETE CASCADE PRIMARY KEY,
-  email TEXT,
-  full_name TEXT,
-  role TEXT NOT NULL DEFAULT 'customer' CHECK (role IN ('admin', 'platform_staff', 'vendor', 'customer')),
-  region TEXT DEFAULT 'saudi_arabia', -- المنطقة: saudi_arabia, uae, egypt, etc.
-  phone TEXT,
-  avatar_url TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
+create unique index if not exists profiles_email_unique
+  on public.profiles (lower(email))
+  where email is not null;
 
--- تفعيل RLS على profiles
-ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+create index if not exists profiles_role_region_idx
+  on public.profiles (account_status, locale);
 
--- سياسات profiles
-CREATE POLICY "professionals_can_view_all_profiles" ON public.profiles
-  FOR SELECT USING (
-    auth.jwt() ->> 'role' IN ('admin', 'platform_staff')
-  );
+-- 3) تحديث دالة إنشاء الملف الشخصي لتحفظ الاسم والبريد
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = 'public'
+as $function$
+begin
+  insert into public.profiles (id, display_name, email, locale)
+  values (
+    new.id,
+    coalesce(nullif(new.raw_user_meta_data ->> 'full_name', ''), new.email, ''),
+    new.email,
+    coalesce(nullif(new.raw_user_meta_data ->> 'locale', ''), 'ar')
+  )
+  on conflict (id) do update
+    set display_name = excluded.display_name,
+        email = excluded.email,
+        updated_at = timezone('utc', now());
+  return new;
+end;
+$function$;
 
-CREATE POLICY "users_can_view_own_profile" ON public.profiles
-  FOR SELECT USING (auth.uid() = id);
+-- 4) سحب صلاحيات التعديل المباشرة من anon مع الإبقاء على القراءة العامة للكتالوج
+do $$
+declare
+  t text;
+begin
+  foreach t in array array[
+    'profiles','organizations','organization_members','platform_roles',
+    'vendors','vendor_stores','products','services','carts','orders',
+    'invoices','invoice_items','conversations','conversation_members',
+    'messages','support_tickets','notifications','organization_subscriptions'
+  ] loop
+    if exists (select 1 from pg_tables where schemaname = 'public' and tablename = t) then
+      execute format('revoke insert, update, delete, truncate, references, trigger on public.%I from anon', t);
+    end if;
+  end loop;
+end $$;
 
-CREATE POLICY "users_can_update_own_profile" ON public.profiles
-  FOR UPDATE USING (auth.uid() = id);
+grant select on public.products, public.services, public.categories, public.service_packages to anon;
+grant select, insert, update on public.profiles, public.organizations, public.organization_members to authenticated;
+grant select, insert on public.support_tickets, public.conversations, public.conversation_members, public.messages to authenticated;
+grant select on public.invoices, public.invoice_items, public.notifications to authenticated;
 
--- ============================================================================
--- 3. المؤسسات (organizations) - الصلاحيات حسب الدور والمنطقة
--- ============================================================================
+-- 5) سياسات قراءة آمنة للملف الشخصي (المستخدم أو موظفو المنصة فقط)
+drop policy if exists profiles_self_select on public.profiles;
+create policy profiles_self_select on public.profiles
+  for select to authenticated
+  using (id = auth.uid() or public.is_platform_staff());
 
-CREATE POLICY "organizations_view_authenticated" ON public.organizations
-  FOR SELECT USING (auth.uid() IS NOT NULL);
+drop policy if exists profiles_self_update on public.profiles;
+create policy profiles_self_update on public.profiles
+  for update to authenticated
+  using (id = auth.uid() or public.is_platform_staff())
+  with check (id = auth.uid() or public.is_platform_staff());
 
-CREATE POLICY "organizations_admin_manage" ON public.organizations
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
-CREATE POLICY "organizations_vendor_own" ON public.organizations
-  FOR SELECT USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role = 'vendor'
-        AND p.id = organizations.owner_id
-    )
-  );
-
--- ============================================================================
--- 4. البائعين (vendors) - الصلاحيات حسب المنطقة
--- ============================================================================
-
-CREATE POLICY "vendors_view_published" ON public.vendors
-  FOR SELECT USING (status = 'verified');
-
-CREATE POLICY "vendors_admin_manage" ON public.vendors
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
-CREATE POLICY "vendors_owner_manage_own" ON public.vendors
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role = 'vendor'
-        AND p.id = vendors.profile_id
-    )
-  );
-
--- ============================================================================
--- 5. المنتجات (products) - عرض المنشور للجميع، إدارة للمالك والإدارة
--- ============================================================================
-
-CREATE POLICY "products_view_published" ON public.products
-  FOR SELECT USING (status = 'published');
-
-CREATE POLICY "products_admin_manage" ON public.products
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
-CREATE POLICY "products_vendor_manage_own" ON public.products
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role = 'vendor'
-        AND p.id = products.vendor_id
-    )
-  );
-
--- ============================================================================
--- 6. الخدمات (services) - نفس منطق المنتجات
--- ============================================================================
-
-CREATE POLICY "services_view_published" ON public.services
-  FOR SELECT USING (status = 'published');
-
-CREATE POLICY "services_admin_manage" ON public.services
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
-CREATE POLICY "services_vendor_manage_own" ON public.services
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role = 'vendor'
-        AND p.id = services.vendor_id
-    )
-  );
-
--- ============================================================================
--- 7. الطلبات (orders) - عرض بناءً على الدور والمنطقة
--- ============================================================================
-
-CREATE POLICY "orders_customer_view_own" ON public.orders
-  FOR SELECT USING (auth.uid() = customer_id);
-
-CREATE POLICY "orders_vendor_view_own" ON public.orders
-  FOR SELECT USING (
-    EXISTS (
-      SELECT 1 FROM public.order_items oi
-      JOIN public.products p ON p.id = oi.product_id
-      WHERE oi.order_id = orders.id
-        AND p.vendor_id = auth.uid()
-    )
-  );
-
-CREATE POLICY "orders_admin_manage" ON public.orders
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
-CREATE POLICY "orders_customer_create" ON public.orders
-  FOR INSERT WITH CHECK (auth.uid() = customer_id);
-
--- ============================================================================
--- 8. الفواتير (invoices) - الصلاحيات حسب الدور
--- ============================================================================
-
-CREATE POLICY "invoices_view_related" ON public.invoices
-  FOR SELECT USING (
-    auth.uid() = customer_id
-    OR auth.uid() = vendor_id
-    OR EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
-CREATE POLICY "invoices_admin_manage" ON public.invoices
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
--- ============================================================================
--- 9. ربط الصلاحيات بالمنطقة (Region-based access)
--- ============================================================================
-
--- دالة للتحقق من منطقة المستخدم
-CREATE OR REPLACE FUNCTION public.get_user_region()
-RETURNS TEXT AS $$
-  SELECT region FROM public.profiles WHERE id = auth.uid();
-$$ LANGUAGE sql STABLE;
-
--- سياسة: فقط المستخدمين من نفس المنطقة يمكنهم رؤية البيانات الحساسة
-CREATE POLICY "region_restricted_access" ON public.organizations
-  FOR SELECT USING (
-    region = public.get_user_region()
-    OR EXISTS (
-      SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid()
-        AND p.role IN ('admin', 'platform_staff')
-    )
-  );
-
--- ============================================================================
--- 10. فهرس لتحسين أداء الاستعلامات حسب المنطقة
--- ============================================================================
-
-CREATE INDEX IF NOT EXISTS idx_profiles_role_region ON public.profiles(role, region);
-CREATE INDEX IF NOT EXISTS idx_products_vendor_status ON public.products(vendor_id, status);
-CREATE INDEX IF NOT EXISTS idx_services_vendor_status ON public.services(vendor_id, status);
-CREATE INDEX IF NOT EXISTS idx_orders_customer ON public.orders(customer_id);
-CREATE INDEX IF NOT EXISTS idx_orders_vendor ON public.orders(vendor_id);
-
--- ============================================================================
 -- نهاية الهجرة
--- ============================================================================
-COMMENT ON MIGRATION 202612170001_rls_policies_and_permissions IS
-'تفعيل RLS، إنشاء جدول الملفات الشخصية، ربط الصلاحيات بالأدوار والمناطق';

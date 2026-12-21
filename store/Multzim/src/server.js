@@ -5,7 +5,23 @@ import { resolve } from 'node:path';
 import { URL } from 'node:url';
 import { SupabaseRestClient, SupabaseRestError } from './adapters/supabase-rest.js';
 import { assertTransition } from './domain/state-machines.js';
+import { authToken, json, readJson } from './http.js';
+import { handleAuthMe, handleLogin, handleLogout, handleRefresh, handleRegister } from './routes/auth.js';
 import { handleAdminRoutes } from './routes/admin.js';
+import {
+  createConversation,
+  createInvoice,
+  createTicket,
+  getInvoice,
+  getTicket,
+  listContacts,
+  listConversations,
+  listInvoices,
+  listMessages,
+  listTickets,
+  requireSession,
+  sendMessage
+} from './routes/workspace.js';
 
 const env = process.env;
 const port = Number(env.PORT || 3000);
@@ -19,29 +35,6 @@ const supabase = hasSupabase ? new SupabaseRestClient({
   anonKey: env.SUPABASE_ANON_KEY,
   serviceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY
 }) : null;
-
-function json(res, status, payload) {
-  const body = JSON.stringify(payload);
-  res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'Content-Length': Buffer.byteLength(body)
-  });
-  res.end(body);
-}
-
-async function readJson(req) {
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const raw = Buffer.concat(chunks).toString('utf8');
-  if (!raw) return {};
-  try { return JSON.parse(raw); } catch { throw Object.assign(new Error('invalid JSON body'), { status: 400 }); }
-}
-
-function authToken(req) {
-  const value = req.headers.authorization || '';
-  return value.startsWith('Bearer ') ? value.slice(7) : undefined;
-}
 
 function requireSupabase() {
   if (!supabase) throw Object.assign(new Error('Supabase is not configured'), { status: 503, code: 'SUPABASE_NOT_CONFIGURED' });
@@ -98,6 +91,12 @@ async function route(req, res) {
   const method = req.method || 'GET';
   const token = authToken(req);
 
+  if ((method === 'GET' || method === 'HEAD') && (requestPath === '/login.html' || requestPath === '/register.html')) {
+    res.writeHead(302, { Location: `/store${requestPath}`, 'Cache-Control': 'no-store' });
+    res.end();
+    return;
+  }
+
   if ((method === 'GET' || method === 'HEAD') && await serveStaticAsset(storeRoot, '/store', requestPath, res, method)) return;
   if ((method === 'GET' || method === 'HEAD') && await serveStaticAsset(shopRoot, '/shop', requestPath, res, method)) return;
   if ((method === 'GET' || method === 'HEAD') && await serveStaticAsset(designRoot, '/design', requestPath, res, method)) return;
@@ -140,6 +139,24 @@ async function route(req, res) {
       designGuide: '/design',
       endpoints: [
         'GET /health',
+        '--- Auth ---',
+        'POST /api/v1/auth/register',
+        'POST /api/v1/auth/login',
+        'POST /api/v1/auth/refresh',
+        'GET /api/v1/auth/me',
+        'POST /api/v1/auth/logout',
+        '--- Workspace ---',
+        'GET /api/v1/invoices',
+        'POST /api/v1/invoices',
+        'GET /api/v1/invoices/:id',
+        'GET /api/v1/contacts',
+        'GET /api/v1/conversations',
+        'POST /api/v1/conversations',
+        'GET /api/v1/conversations/:id/messages',
+        'POST /api/v1/conversations/:id/messages',
+        'GET /api/v1/support/tickets',
+        'POST /api/v1/support/tickets',
+        'GET /api/v1/support/tickets/:id',
         'GET /api/v1/dashboard/metrics',
         'GET /api/v1/dashboard/market',
         'GET /api/v1/catalog/products',
@@ -184,6 +201,108 @@ async function route(req, res) {
         'DELETE /api/v1/admin/external-credentials/:id'
       ]
     });
+  }
+
+  // ---- Auth: registration, login, session ----
+  if (method === 'GET' && path === '/api/v1/auth/me') {
+    const db = requireSupabase();
+    return json(res, 200, await handleAuthMe(db, req, token));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/register') {
+    const db = requireSupabase();
+    return json(res, 201, await handleRegister(db, req));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/login') {
+    const db = requireSupabase();
+    return json(res, 200, await handleLogin(db, req));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/refresh') {
+    const db = requireSupabase();
+    return json(res, 200, await handleRefresh(db, req));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/logout') {
+    const db = requireSupabase();
+    return json(res, 200, await handleLogout(db, req, token));
+  }
+
+  // ---- Workspace: invoices ----
+  const invoiceIdMatch = path.match(/^\/api\/v1\/invoices\/([0-9a-f-]+)$/i);
+  if (method === 'GET' && path === '/api/v1/invoices') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await listInvoices(db, session, token, url));
+  }
+
+  if (method === 'POST' && path === '/api/v1/invoices') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    const body = await readJson(req);
+    return json(res, 201, await createInvoice(db, session, body));
+  }
+
+  if (method === 'GET' && invoiceIdMatch) {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await getInvoice(db, session, token, invoiceIdMatch[1]));
+  }
+
+  // ---- Workspace: contacts and customer messaging ----
+  if (method === 'GET' && path === '/api/v1/contacts') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await listContacts(db, session));
+  }
+
+  const conversationMessagesMatch = path.match(/^\/api\/v1\/conversations\/([0-9a-f-]+)\/messages$/i);
+  if (method === 'GET' && path === '/api/v1/conversations') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await listConversations(db, session, token, url));
+  }
+
+  if (method === 'POST' && path === '/api/v1/conversations') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    const body = await readJson(req);
+    return json(res, 201, await createConversation(db, session, token, body));
+  }
+
+  if (method === 'GET' && conversationMessagesMatch) {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await listMessages(db, session, token, conversationMessagesMatch[1]));
+  }
+
+  if (method === 'POST' && conversationMessagesMatch) {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    const body = await readJson(req);
+    return json(res, 201, await sendMessage(db, session, token, conversationMessagesMatch[1], body));
+  }
+
+  // ---- Workspace: support tickets ----
+  const ticketIdMatch = path.match(/^\/api\/v1\/support\/tickets\/([0-9a-f-]+)$/i);
+  if (method === 'GET' && path === '/api/v1/support/tickets') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await listTickets(db, session, token, url));
+  }
+
+  if (method === 'POST' && path === '/api/v1/support/tickets') {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    const body = await readJson(req);
+    return json(res, 201, await createTicket(db, session, token, body));
+  }
+
+  if (method === 'GET' && ticketIdMatch) {
+    const db = requireSupabase();
+    const session = await requireSession(db, token);
+    return json(res, 200, await getTicket(db, session, token, ticketIdMatch[1]));
   }
 
   // مسارات لوحة التشغيل: تُملأ من Supabase عند ربطه، ولا تُرجع أي أرقام توضيحية

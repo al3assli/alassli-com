@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test",
-    "check": "node --check src/server.js && node --check src/domain/money.js && node --check src/domain/state-machines.js && node --check src/adapters/supabase-rest.js && node --check src/crypto/encryption.js && node --check src/jobs/handlers.js && node --check src/jobs/scheduler.js",
+    "check": "node --check src/server.js && node --check src/http.js && node --check src/domain/money.js && node --check src/domain/state-machines.js && node --check src/adapters/supabase-rest.js && node --check src/crypto/encryption.js && node --check src/jobs/handlers.js && node --check src/jobs/scheduler.js && node --check src/routes/auth.js && node --check src/routes/workspace.js",
     "jobs:run": "node src/jobs/handlers.js",
     "jobs:list": "node -e \"import {JOB_HANDLERS} from './src/jobs/handlers.js'; console.log(Object.keys(JOB_HANDLERS).join(', '))\"",
     "scheduler:start": "node -e \"import {getScheduler} from './src/jobs/scheduler.js'; const s = getScheduler(); s.registerDefaultJobs(); console.log('Scheduler started with default jobs'); setInterval(() => {}, 1000);\""

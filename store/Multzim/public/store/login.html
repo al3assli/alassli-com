@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="تسجيل الدخول إلى لوحة تحكم alassli." />
+  <meta name="theme-color" content="#080d1a" />
+  <title>alassli — تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/store/auth.css?v=1" />
+</head>
+<body>
+  <main class="auth-card">
+    <a class="brand" href="/store" aria-label="alassli">
+      <span class="brand-mark">a</span>
+      <span class="brand-text">alassli<span class="brand-dot">.</span></span>
+    </a>
+
+    <h1>تسجيل الدخول</h1>
+    <p class="auth-sub">أدخل بيانات حسابك للوصول إلى لوحة التحكم وإدارة فواتيرك ورسائلك.</p>
+
+    <form id="loginForm" novalidate>
+      <label class="field">
+        <span>البريد الإلكتروني</span>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required />
+      </label>
+      <label class="field">
+        <span>كلمة المرور</span>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required minlength="8" />
+      </label>
+
+      <button class="auth-btn" type="submit" id="submitBtn">دخول إلى لوحة التحكم</button>
+      <p class="auth-message" id="message" role="alert" aria-live="polite"></p>
+    </form>
+
+    <p class="auth-foot">ليس لديك حساب؟ <a href="/store/register.html">إنشاء حساب جديد</a></p>
+    <p class="auth-note">بالمتابعة أنت توافق على شروط استخدام منصة alassli.</p>
+  </main>
+
+  <script src="/store/login.js?v=1"></script>
+</body>
+</html>
