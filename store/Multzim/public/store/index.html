@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/store/styles.css?v=2" />
+  <link rel="stylesheet" href="/store/styles.css?v=3" />
 </head>
 <body>
   <!-- مكتبة الأيقونات -->
@@ -426,15 +426,33 @@
       <form id="changePasswordForm" novalidate>
         <label class="field">
           <span>كلمة المرور الحالية</span>
-          <input id="cpCurrent" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          <span class="pw-wrap">
+            <input id="cpCurrent" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="pw-toggle" data-pw-target="cpCurrent" aria-label="إظهار كلمة المرور" aria-pressed="false">
+              <svg class="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="ic-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
         </label>
         <label class="field">
           <span>كلمة المرور الجديدة</span>
-          <input id="cpNew" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" required minlength="8" />
+          <span class="pw-wrap">
+            <input id="cpNew" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" required minlength="8" />
+            <button type="button" class="pw-toggle" data-pw-target="cpNew" aria-label="إظهار كلمة المرور" aria-pressed="false">
+              <svg class="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="ic-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
         </label>
         <label class="field">
           <span>تأكيد كلمة المرور الجديدة</span>
-          <input id="cpConfirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" required />
+          <span class="pw-wrap">
+            <input id="cpConfirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" required />
+            <button type="button" class="pw-toggle" data-pw-target="cpConfirm" aria-label="إظهار كلمة المرور" aria-pressed="false">
+              <svg class="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="ic-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
         </label>
         <div class="inline-alert" id="cpFeedback" role="alert" hidden></div>
         <div class="form-actions-row">
@@ -444,6 +462,7 @@
     </div>
   </div>
 
+  <script src="/store/password-toggle.js?v=1"></script>
   <script src="/store/app.js?v=2"></script>
 </body>
 </html>

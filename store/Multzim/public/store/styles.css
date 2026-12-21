@@ -534,6 +534,20 @@ use, svg use { pointer-events: none; }
 }
 .field select option { background: var(--surface-2); color: var(--text); }
 .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: rgba(244, 118, 140, .6); }
+
+/* زر إظهار/إخفاء كلمة المرور */
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { width: 100%; padding-left: 44px; }
+.pw-toggle {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 0; background: transparent; color: var(--muted); cursor: pointer; border-radius: 8px; padding: 0;
+}
+.pw-toggle:hover { color: var(--text); background: rgba(148, 173, 214, .12); }
+.pw-toggle svg { width: 18px; height: 18px; }
+.pw-toggle .ic-eye-off { display: none; }
+.pw-toggle.revealed .ic-eye { display: none; }
+.pw-toggle.revealed .ic-eye-off { display: block; }
 .field-error { font-size: 11px; color: var(--danger); min-height: 0; }
 .field-error:empty { display: none; }
 
