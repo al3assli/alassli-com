@@ -118,6 +118,16 @@ export class SupabaseRestClient {
     return this.authRequest('/auth/v1/user', { method: 'PUT', body, token });
   }
 
+  // Send a password-recovery email. redirect_to is passed as a query parameter
+  // (GoTrue convention) and must be listed in the project's Redirect URLs.
+  authRecover(email, redirectTo) {
+    return this.authRequest('/auth/v1/recover', {
+      method: 'POST',
+      body: { email },
+      query: redirectTo ? { redirect_to: redirectTo } : undefined
+    });
+  }
+
   authLogout(token) {
     return this.authRequest('/auth/v1/logout', { method: 'POST', token });
   }

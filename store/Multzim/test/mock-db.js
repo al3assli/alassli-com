@@ -140,6 +140,13 @@ export function createMockDb(initial = {}) {
       return { id: user.id, email: user.email };
     },
 
+    async authRecover(email, redirectTo) {
+      state.recoverCalls = state.recoverCalls || [];
+      state.recoverCalls.push({ email, redirectTo });
+      if (state.recoverError) throw state.recoverError;
+      return {};
+    },
+
     async select(table, query) {
       return applyQuery(state[table] || [], query);
     },

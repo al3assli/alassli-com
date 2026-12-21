@@ -348,3 +348,61 @@ export async function handleChangePassword(db, req, token) {
 
   return { data: { success: true }, message: 'تم تغيير كلمة المرور بنجاح' };
 }
+
+/**
+ * POST /api/v1/auth/forgot-password
+ * Sends a Supabase recovery email. Always returns the same response to avoid
+ * revealing whether an account exists for the given address.
+ */
+export async function handleForgotPassword(db, req) {
+  const body = await readJson(req);
+  requireFields(body, ['email']);
+  const email = clean(body.email, 200).toLowerCase();
+  if (!EMAIL_RE.test(email)) fail('صيغة البريد الإلكتروني غير صحيحة', 400, 'VALIDATION_ERROR');
+
+  const base = String(process.env.APP_URL || 'https://api.alassli.com').replace(/\/$/, '');
+  const redirectTo = `${base}/store/reset-password.html`;
+
+  try {
+    await db.authRecover(email, redirectTo);
+  } catch (error) {
+    // Surface only rate-limit and upstream failures; swallow the rest so the
+    // response cannot be used to enumerate accounts.
+    if (error.status === 429) fail('تم إرسال طلبات كثيرة، حاول مجددًا بعد قليل.', 429, 'RATE_LIMITED');
+    if (error.status >= 500) fail('تعذر إرسال بريد الاستعادة الآن، حاول مجددًا.', 502, 'RECOVER_FAILED');
+  }
+
+  return {
+    data: { success: true },
+    message: 'إذا كان هناك حساب مسجّل بهذا البريد، فستصلك رسالة استعادة خلال دقائق.'
+  };
+}
+
+/**
+ * POST /api/v1/auth/reset-password
+ * Sets a new password using the recovery session token carried by the reset
+ * link (implicit flow). The token is verified before the password is changed.
+ */
+export async function handleResetPassword(db, req, token) {
+  const activeToken = token || authToken(req);
+  if (!activeToken) fail('Bearer token is required', 401, 'UNAUTHORIZED');
+
+  const body = await readJson(req);
+  requireFields(body, ['new_password']);
+  const next = String(body.new_password);
+  if (next.length < 8) fail('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', 400, 'VALIDATION_ERROR');
+
+  try {
+    await db.authUser(activeToken);
+  } catch {
+    fail('رابط الاستعادة غير صالح أو منتهي الصلاحية', 401, 'INVALID_RECOVERY');
+  }
+
+  try {
+    await db.authUpdateUser(activeToken, { password: next });
+  } catch (error) {
+    throw Object.assign(new Error('تعذر تعيين كلمة المرور الجديدة'), { status: error.status || 502, code: 'RESET_FAILED' });
+  }
+
+  return { data: { success: true }, message: 'تم تعيين كلمة المرور الجديدة بنجاح' };
+}

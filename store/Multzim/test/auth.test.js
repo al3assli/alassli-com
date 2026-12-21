@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createMockDb, makeReq } from './mock-db.js';
-import { handleChangePassword, handleAuthMe, handleLogin, handleLogout, handleRefresh, handleRegister } from '../src/routes/auth.js';
+import { handleChangePassword, handleAuthMe, handleForgotPassword, handleLogin, handleLogout, handleRefresh, handleRegister, handleResetPassword } from '../src/routes/auth.js';
 
 const BASE_USER = {
   full_name: 'أحمد التجار',
@@ -200,6 +200,85 @@ describe('change password', () => {
     const db = createMockDb();
     await assert.rejects(
       () => handleChangePassword(db, makeReq({ current_password: 'old', new_password: 'newpassword' }), undefined),
+      (error) => error.status === 401
+    );
+  });
+});
+
+describe('forgot password', () => {
+  it('sends a recovery email pointing at the reset page', async () => {
+    const db = createMockDb();
+    const result = await handleForgotPassword(db, makeReq({ email: 'user@example.com' }));
+    assert.equal(result.data.success, true);
+    assert.equal(db.state.recoverCalls.length, 1);
+    assert.equal(db.state.recoverCalls[0].email, 'user@example.com');
+    assert.ok(db.state.recoverCalls[0].redirectTo.endsWith('/store/reset-password.html'));
+  });
+
+  it('rejects an invalid email format', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () => handleForgotPassword(db, makeReq({ email: 'not-an-email' })),
+      (error) => error.status === 400
+    );
+  });
+
+  it('returns the same message when the mailer errors (no enumeration)', async () => {
+    const db = createMockDb();
+    db.state.recoverError = Object.assign(new Error('smtp down'), { status: 400 });
+    const result = await handleForgotPassword(db, makeReq({ email: 'user@example.com' }));
+    assert.equal(result.data.success, true);
+  });
+
+  it('surfaces rate-limit errors', async () => {
+    const db = createMockDb();
+    db.state.recoverError = Object.assign(new Error('rate limited'), { status: 429 });
+    await assert.rejects(
+      () => handleForgotPassword(db, makeReq({ email: 'user@example.com' })),
+      (error) => error.status === 429
+    );
+  });
+});
+
+describe('reset password', () => {
+  it('sets a new password using a valid recovery token', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+
+    const result = await handleResetPassword(db, makeReq({ new_password: 'BrandNew789!' }), login.data.access_token);
+    assert.equal(result.data.success, true);
+
+    await assert.rejects(
+      () => handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password })),
+      (error) => error.status === 401
+    );
+    const relogin = await handleLogin(db, makeReq({ email: BASE_USER.email, password: 'BrandNew789!' }));
+    assert.ok(relogin.data.access_token);
+  });
+
+  it('rejects an invalid recovery token', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () => handleResetPassword(db, makeReq({ new_password: 'BrandNew789!' }), 'invalid-token'),
+      (error) => error.status === 401
+    );
+  });
+
+  it('rejects a weak new password', async () => {
+    const db = createMockDb();
+    await handleRegister(db, makeReq(BASE_USER));
+    const login = await handleLogin(db, makeReq({ email: BASE_USER.email, password: BASE_USER.password }));
+    await assert.rejects(
+      () => handleResetPassword(db, makeReq({ new_password: 'short' }), login.data.access_token),
+      (error) => error.status === 400
+    );
+  });
+
+  it('requires an authenticated session', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () => handleResetPassword(db, makeReq({ new_password: 'BrandNew789!' }), undefined),
       (error) => error.status === 401
     );
   });

@@ -6,7 +6,7 @@ import { URL } from 'node:url';
 import { SupabaseRestClient, SupabaseRestError } from './adapters/supabase-rest.js';
 import { assertTransition } from './domain/state-machines.js';
 import { authToken, json, readJson } from './http.js';
-import { handleAuthMe, handleChangePassword, handleLogin, handleLogout, handleRefresh, handleRegister } from './routes/auth.js';
+import { handleAuthMe, handleChangePassword, handleForgotPassword, handleLogin, handleLogout, handleRefresh, handleRegister, handleResetPassword } from './routes/auth.js';
 import { handleAdminRoutes } from './routes/admin.js';
 import {
   createConversation,
@@ -146,6 +146,8 @@ async function route(req, res) {
         'GET /api/v1/auth/me',
         'POST /api/v1/auth/logout',
         'POST /api/v1/auth/change-password',
+        'POST /api/v1/auth/forgot-password',
+        'POST /api/v1/auth/reset-password',
         '--- Workspace ---',
         'GET /api/v1/invoices',
         'POST /api/v1/invoices',
@@ -233,6 +235,16 @@ async function route(req, res) {
   if (method === 'POST' && path === '/api/v1/auth/change-password') {
     const db = requireSupabase();
     return json(res, 200, await handleChangePassword(db, req, token));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/forgot-password') {
+    const db = requireSupabase();
+    return json(res, 200, await handleForgotPassword(db, req));
+  }
+
+  if (method === 'POST' && path === '/api/v1/auth/reset-password') {
+    const db = requireSupabase();
+    return json(res, 200, await handleResetPassword(db, req, token));
   }
 
   // ---- Workspace: invoices ----
