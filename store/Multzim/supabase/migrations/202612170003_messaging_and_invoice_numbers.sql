@@ -12,7 +12,7 @@ alter table public.conversations add column if not exists subject text;
 create or replace function public.next_invoice_number()
 returns text
 language sql
-stable
+volatile
 security definer
 set search_path = 'public'
 as $function$
