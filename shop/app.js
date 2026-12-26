@@ -1,4 +1,4 @@
-/* Multazim — تفاعلات المتجر العام */
+/* alassli — تفاعلات المتجر العام */
 (function () {
   "use strict";
 
@@ -50,7 +50,9 @@
   }
 
   async function loadCatalog() {
-    const base = window.location.origin;
+    const base = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname === "api.alassli.com")
+      ? window.location.origin
+      : "https://api.alassli.com";
     try {
       const [pRes, sRes] = await Promise.all([
         fetch(`${base}/api/v1/catalog/products?limit=100`),
@@ -261,13 +263,13 @@
     root.setAttribute("data-theme", theme);
     themeToggle?.setAttribute("aria-pressed", String(theme === "dark"));
   }
-  const saved = (() => { try { return localStorage.getItem("multazim-theme"); } catch { return null; } })();
+  const saved = (() => { try { return localStorage.getItem("alassli-theme") || localStorage.getItem("multazim-theme"); } catch { return null; } })();
   const forced = new URLSearchParams(location.search).get("theme");
   applyTheme(forced === "light" || forced === "dark" ? forced : saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   themeToggle?.addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
-    try { localStorage.setItem("multazim-theme", next); } catch {}
+    try { localStorage.setItem("alassli-theme", next); } catch {}
   });
 
   // قائمة الجوال وإبراز الرابط النشط

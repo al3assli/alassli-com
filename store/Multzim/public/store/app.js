@@ -2,7 +2,9 @@
 (function () {
   "use strict";
 
-  const API_BASE = "https://api.alassli.com/api/v1";
+  const API_BASE = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ? `${window.location.origin}/api/v1`
+    : "https://api.alassli.com/api/v1";
   const LOGIN_URL = "/store/login.html";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -172,7 +174,13 @@
       const genericTitle = $("#genericTitle");
       const genericMessage = $("#genericMessage");
       if (genericTitle) genericTitle.textContent = currentSection;
-      if (genericMessage) genericMessage.textContent = "هذا القسم غير متاح حالياً.";
+      if (genericMessage) {
+        if (currentSection === "المنتجات" || currentSection === "الكتالوج") {
+          genericMessage.innerHTML = 'يمكنك استعراض الكتالوج المنشور مباشرة في المتجر العام. <a class="text-btn" href="/shop/" target="_blank" rel="noopener">فتح المتجر العام</a>';
+        } else {
+          genericMessage.textContent = "هذا القسم غير متاح حالياً.";
+        }
+      }
     }
     if (!options.silent) showToast(`تم فتح قسم «${currentSection}»`);
     closeSidebar();
@@ -383,16 +391,45 @@
       ? "—" : `${data.market_penetration_pct}%`;
   }
 
+  function renderCatalogCards(items) {
+    const grid = $("#productGrid");
+    const empty = $("#catalogEmpty");
+    if (!grid) return;
+    const glyph = { digital: "◫", service: "</>", project: "▰" };
+    const art = { digital: "art-dashboard", service: "art-code", project: "art-project" };
+    const label = { digital: "منتج رقمي", service: "خدمة تقنية", project: "مشروع مخصص" };
+    grid.innerHTML = (items || []).map((it) => {
+      const t = it.type === "service" ? "service" : (it.type === "project" ? "project" : "digital");
+      const price = Number(it.price_minor);
+      const priceStr = Number.isFinite(price) ? sar(price) : "—";
+      const category = safe((it.metadata && it.metadata.category) || label[t]);
+      return `<a class="product-card" href="/shop/" target="_blank" rel="noopener" data-type="${t}" data-name="${safe(it.title || "")}">
+        <span class="tag tag-cyan">${safe(label[t])}</span>
+        <div class="product-art ${art[t]}"><span class="art-glyph">${glyph[t]}</span></div>
+        <div class="product-info"><h3>${safe(it.title || "منتج بدون عنوان")}</h3>
+        <div class="product-meta"><strong>${priceStr}</strong><span>${category}</span></div></div>
+      </a>`;
+    }).join("");
+    if (empty) empty.hidden = Boolean(items && items.length);
+  }
+
   async function loadDashboardData() {
-    const [mRes, kRes] = await Promise.allSettled([
+    const [mRes, kRes, pRes, sRes] = await Promise.allSettled([
       fetchJson("/dashboard/metrics"),
-      fetchJson("/dashboard/market")
+      fetchJson("/dashboard/market"),
+      fetchJson("/catalog/products?limit=12", { auth: false }),
+      fetchJson("/catalog/services?limit=12", { auth: false })
     ]);
     const metrics = mRes.status === "fulfilled" && Array.isArray(mRes.value && mRes.value.metrics)
       ? mRes.value.metrics : [];
     const market = kRes.status === "fulfilled" && kRes.value ? kRes.value : EMPTY_MARKET;
+    const products = pRes.status === "fulfilled" && Array.isArray(pRes.value)
+      ? pRes.value.map((item) => ({ ...item, type: "digital" })) : [];
+    const services = sRes.status === "fulfilled" && Array.isArray(sRes.value)
+      ? sRes.value.map((item) => ({ ...item, type: "service" })) : [];
     renderMetrics(metrics);
     renderMarket(market || EMPTY_MARKET);
+    renderCatalogCards([...products, ...services]);
   }
 
   // ---------- الفواتير ----------

@@ -80,7 +80,31 @@ async function serveStaticAsset(root, prefix, requestPath, res, method) {
   }
 }
 
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  return /^https:\/\/((www|api|preview)\.)?alassli\.com$/i.test(origin)
+    || /^https:\/\/alassli-com\.vercel\.app$/i.test(origin)
+    || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+  if (isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-webhook-id, x-webhook-secret');
+}
+
 async function route(req, res) {
+  applyCors(req, res);
+  if ((req.method || 'GET') === 'OPTIONS') {
+    res.writeHead(204, { 'Cache-Control': 'no-store' });
+    res.end();
+    return;
+  }
+
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const requestPath = url.pathname;
   const path = requestPath === '/store' || requestPath === '/store/'

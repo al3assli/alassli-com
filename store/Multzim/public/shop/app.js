@@ -50,7 +50,9 @@
   }
 
   async function loadCatalog() {
-    const base = "https://api.alassli.com";
+    const base = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname === "api.alassli.com")
+      ? window.location.origin
+      : "https://api.alassli.com";
     try {
       const [pRes, sRes] = await Promise.all([
         fetch(`${base}/api/v1/catalog/products?limit=100`),
