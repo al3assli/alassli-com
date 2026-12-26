@@ -79,7 +79,19 @@ python3 -m http.server 8000
 
 شغّل `python3 -m http.server 8000` وافتح <http://localhost:8000/store.html>. إن ظهرت رسالة تعذّر التحميل، تحقّق من اتصال الشبكة وصحة Store ID.
 
-## النشر على IONOS
+## النشر الحالي (GitHub Pages)
+
+يُنشر الموقع الثابت تلقائيًا إلى **GitHub Pages** عبر سير العمل `.github/workflows/pages.yml` عند كل دفعة إلى الفرع `main` (أو يدويًا عبر `workflow_dispatch`).
+
+- النطاق الرسمي: <https://www.alassli.com> مع تحويل `alassli.com` إلى `www.alassli.com`.
+- الملفات المنشورة: `index.html` و`store.html` و`404.html` و`styles.css` و`main.js` و`terminal.js` و`ecwid.js` و`estimator.js` و`ecwid-custom.css` و`favicon.svg` و`robots.txt` و`sitemap.xml` ومجلد `shop/`.
+- إعدادات DNS على IONOS: سجلات `A` الجذر إلى `185.199.108.153` و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`، وسجلات `AAAA` إلى `2606:50c0:8000::153` و`2606:50c0:8001::153` و`2606:50c0:8002::153` و`2606:50c0:8003::153`، و`www` CNAME إلى `al3assli.github.io`.
+- نموذج التواصل `contact.php` يتطلب PHP ولا يعمل على GitHub Pages؛ عند الإرسال يعرض النموذج رابط البريد المباشر كبديل.
+- تبقى معاينة Vercel متاحة على <https://preview.alassli.com> و<https://alassli-com.vercel.app>، ولم تُربط نطاقات الإنتاج بها.
+
+## النشر السابق على IONOS (الاستضافة غير جاهزة حاليًا)
+
+> حالة IONOS الحالية: النطاقان يعيدان `404 Web space not ready`، لذا النشر الفعلي الحالي يتم عبر GitHub Pages أعلاه.
 
 الموقع ملفات ثابتة (`HTML` و`CSS` و`JavaScript`) مع ملف PHP واحد لمعالجة نموذج التواصل. يُنشر على **IONOS Web Hosting** في المجلد `/public`، والنطاقان `alassli.com` و`www.alassli.com` مربوطان بهذا المجلد. الاستضافة تدعم PHP 8.5، وهو ما يحتاجه `contact.php`.
 
